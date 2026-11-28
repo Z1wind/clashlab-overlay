@@ -3,8 +3,14 @@
 import json, os, sys
 import webview
 
-APP_TITLE = "ClashLab 阵型标注（桌面版 v2.0）"
+APP_TITLE = "ClashLab 阵型标注（桌面版 v3.1 · 支持导入图片）"
 EXPORT_DIR = os.path.join(os.path.expanduser("~"), "Downloads", "ClashLab标注")
+if getattr(sys, "frozen", False):
+    APP_BASE = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    APP_BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IMPORT_DIR = os.path.join(APP_BASE, "clashlab_imports")
+IMPORT_MAP = {}   # image_id -> 本地文件路径
 
 def resource_path(rel):
     if hasattr(sys, "_MEIPASS"):
@@ -25,6 +31,16 @@ def get_annotator():
             resource_path(os.path.join("models", "hybrid_meta.json")),
         )
     return _ANNOTATOR
+
+def resolve_image_path(image_rel):
+    if image_rel in IMPORT_MAP:
+        return IMPORT_MAP[image_rel]
+    if isinstance(image_rel, str) and image_rel.startswith("import/"):
+        cand = os.path.join(IMPORT_DIR, os.path.basename(image_rel))
+        if os.path.exists(cand):
+            return cand
+    name = os.path.basename(str(image_rel))
+    return os.path.join(get_img_dir(), name)
 
 def get_img_dir():
     global IMG_DIR
@@ -53,7 +69,7 @@ class Api:
         try:
             import cv2, numpy as np
             from clashlab.assets import STATS
-            img_path = os.path.join(get_img_dir(), os.path.basename(str(image_rel)))
+            img_path = resolve_image_path(str(image_rel))
             img = cv2.imdecode(np.fromfile(img_path, np.uint8), cv2.IMREAD_COLOR)
             if img is None:
                 return {"ok": False, "error": "image not found: " + img_path}
@@ -83,6 +99,53 @@ class Api:
         except Exception as e:
             return {"ok": False, "error": str(e)}
 
+    def _import_paths(self, paths):
+        import base64, shutil
+        os.makedirs(IMPORT_DIR, exist_ok=True)
+        items = []
+        for src in paths:
+            try:
+                ext = os.path.splitext(src)[1].lower() or ".jpg"
+                base = os.path.splitext(os.path.basename(src))[0]
+                safe = "".join(ch for ch in base if ch.isalnum() or ch in ("-", "_"))[:40] or "img"
+                dst_name = safe + ext
+                dst = os.path.join(IMPORT_DIR, dst_name)
+                i = 1
+                while os.path.exists(dst):
+                    dst_name = "%s_%d%s" % (safe, i, ext); dst = os.path.join(IMPORT_DIR, dst_name); i += 1
+                shutil.copyfile(src, dst)
+                raw = open(dst, "rb").read()
+                mime = "image/png" if ext == ".png" else "image/jpeg"
+                data_url = "data:%s;base64,%s" % (mime, base64.b64encode(raw).decode())
+                image_id = "import/" + dst_name
+                IMPORT_MAP[image_id] = dst
+                items.append({"id": image_id, "name": dst_name, "data_url": data_url, "bytes": len(raw)})
+            except Exception as e:
+                items.append({"error": str(e)[:120], "name": os.path.basename(src)})
+        return {"ok": True, "items": items, "dir": IMPORT_DIR}
+
+    def import_files(self, paths):
+        return self._import_paths(list(paths or []))
+
+    def open_image(self):
+        try:
+            dialog = webview.windows[0].create_file_dialog(
+                webview.OPEN_DIALOG, allow_multiple=True,
+                file_types=("图片 (*.jpg;*.jpeg;*.png;*.webp)", "所有文件 (*.*)"))
+            if not dialog:
+                return {"ok": False, "items": [], "reason": "cancelled"}
+            return self._import_paths(list(dialog))
+        except Exception as e:
+            return {"ok": False, "items": [], "error": str(e)[:200]}
+
+    def open_import_dir(self):
+        os.makedirs(IMPORT_DIR, exist_ok=True)
+        try:
+            os.startfile(IMPORT_DIR)
+        except Exception:
+            pass
+        return {"ok": True, "dir": IMPORT_DIR}
+
     def open_export_dir(self):
         try:
             os.makedirs(EXPORT_DIR, exist_ok=True)
@@ -92,7 +155,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 def main():
-    html = resource_path("ClashLabAnnotator_Desktop_v5.html")
+    html = resource_path("ClashLabAnnotator_Desktop_v31.html")
     if not os.path.exists(html):
         html = resource_path("ClashLabAnnotator_HTML_v1.1.html")
     api = Api()
@@ -128,7 +191,9 @@ def main():
                 base = api.preannotate(corners, [1600, 735], "img/b03.jpg", "standard")
                 keep = [[b["tile"][0] + 1, b["tile"][1] + 1] for b in (base.get("buildings") or [])[:10]]
                 r2 = api.preannotate(corners, [1600, 735], "img/b03.jpg", "standard", keep)
-                res = {"modes": modes, "supplement": {"ok": r2.get("ok"), "n": len(r2.get("buildings") or []), "existing": len(keep), "ms": r2.get("ms")}}
+                imp = api.import_files([resource_path(os.path.join("img", "b03.jpg"))])
+                res = {"modes": modes, "supplement": {"ok": r2.get("ok"), "n": len(r2.get("buildings") or []), "existing": len(keep), "ms": r2.get("ms")},
+                       "import": {"ok": imp.get("ok"), "items": len(imp.get("items") or []), "bytes": (imp.get("items") or [{}])[0].get("bytes") if imp.get("items") else None}}
                 with open(os.path.join(os.path.dirname(sys.executable if getattr(sys, "frozen", False) else __file__), "smoke2_result.json"), "w", encoding="utf-8") as f:
                     json.dump(res, f, ensure_ascii=False)
                 print("SMOKE2", res, flush=True)
