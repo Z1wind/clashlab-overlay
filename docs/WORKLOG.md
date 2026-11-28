@@ -235,3 +235,12 @@
 - 逐类型最弱（v2.1 leaky 整体 R72.6%）：barracks 0.28、dark-spell-factory 0.39、dark-barracks 0.41、pet-house 0.50、elixir-storage 0.52、laboratory 0.53、elixir-collector/gold-mine/drill 0.52-0.53
 - 建议下一步（需用户确认）：换 heatmap 检测架构（需 40+ 张）、或针对性补密集阵数据、或改门控多尺度策略
 - v2.1 已发布：dist/ClashLabAnnotator_Desktop_v2.1.exe（sha256 082b7cb8…，Release digest 一致）
+
+## 18 折诚实 CV 完整结果（2026-11-29 02:10）
+- 数据：18 张标注（b01-b08 + b10-b12,b14-b20），留一验证（每折 17 张训练）
+- 最终：precision 61.2% / recall 71.3% / F1 0.652 / 命中类型 95.6%
+- 对比 8 张（v1.5）：P62.3% / R71.0% / F1 0.658 / 类型 91.8%
+- 结论：数据 8→18 张，类别识别显著提升（91.8%→95.6%，+3.8pt），但检测位置召回/精度基本持平（F1 0.658→0.652，在噪声内）
+- 检测瓶颈确认：门控/架构而非数据量；b05（pred178/prec0.36）等密集阵是主要拖累
+- 下一阶段建议：换检测架构（heatmap/分割）或专门优化门控；继续加同分布标注收益有限
+- 脚本：tools/train_hybrid_cv_hb.py（带心跳）；日志：out/logs/hybrid18_cv2.log
