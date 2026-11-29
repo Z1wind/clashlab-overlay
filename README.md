@@ -23,11 +23,11 @@
 
 | 交付物 | 状态 |
 |---|---|
-| 桌面标注器 **v4.9** | 225 张图库 · 25 张标注 · 38 类模型 · 类型高亮检查 · 本等级选择（TH15/16） |
+| 桌面标注器 **v5.0**（本地构建） | 225 张图库 · 25 张标注 · 38 类模型 · 类型高亮检查 · 本等级选择（TH15/16） |
 | 识别模型 | `models/versions/v49_25labels`（gate 1,262,664 B / emb 1,360,463 B / 38 类） |
 | 训练数据 | `dataset/labels` 25 份（TH15 ×5 + TH16 ×20，共 2,280 个建筑实例） |
 | 标注导出 | 桌面版自动写入 `E:\ClashLab\exports`（不再占 C 盘） |
-| EXE | **v0.3.8 已发布**：标注器 v4.9（225,590,952 B）+ 覆盖层 v1.0（109,353,385 B） |
+| EXE | 已发布 v0.3.8（v4.9 + 覆盖层 v1.0）；本地 v5.0 / 覆盖层 v1.2 含标定一键导出与启动自动采用 |
 | 下载 | [Releases v0.3.8](https://github.com/Z1wind/clashlab-overlay/releases/tag/v0.3.8) |
 
 ## 🆕 今日更新（2026-11-29）
@@ -41,6 +41,7 @@
 - **英雄走位 + 巨箭区域候选**：clashlab/hero_paths.py / arrow_regions.py / plan_hero.py，CLI 一键出计划与 PNG
 - **实时 HUD 叠加**：hero_path_hud 把走位/区域画进覆盖层（实测 60.39fps，hud-hero 绘制 7 个元素）
 - **跨平台抓帧**：Win32 PrintWindow 22fps、scrcpy H264 18fps、ADB raw 3.5fps，自动选通道
+- **标定傻瓜化**：标注器点四角 →「导出 HUD 标定」→ 覆盖层启动自动采用，见 [docs/CALIB_FLOW.md](docs/CALIB_FLOW.md)
 
 ## 🧠 识别模型现状
 
@@ -136,6 +137,7 @@ python -m unittest discover -s tests
 - 布局交叉校验参考 [clash-of-clans-base-validator](https://github.com/Peter537/clash-of-clans-base-validator)（MIT）；
 - 建筑素材/官方中文文本：[ClashKingAssets](https://github.com/ClashKingInc/ClashKingAssets)（遵循 Supercell Fan Content Policy）；
 - 历史进度：[docs/WORKLOG.md](docs/WORKLOG.md) · [CHANGELOG.md](CHANGELOG.md)。
+- 功能文档：[docs/HERO_PLAN.md](docs/HERO_PLAN.md) · [docs/CALIB_FLOW.md](docs/CALIB_FLOW.md) · [docs/CAPS_TUNING_v48.md](docs/CAPS_TUNING_v48.md)。
 
 ## ⚖️ 免责声明
 
