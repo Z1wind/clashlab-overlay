@@ -1,0 +1,185 @@
+{
+ "created_at": "2026-11-29T10:54:06",
+ "labels": [
+  {
+   "index": 1,
+   "file": "dataset/labels/b01.json",
+   "source": "annot_b01 (1).json",
+   "image": "img/b01.jpg",
+   "buildings": 90,
+   "bytes": 5751,
+   "md5": "23dee053b1c149eac125f0b7c00df53d"
+  },
+  {
+   "index": 2,
+   "file": "dataset/labels/b02.json",
+   "source": "annot_b02 (1).json",
+   "image": "img/b02.jpg",
+   "buildings": 92,
+   "bytes": 5868,
+   "md5": "b54e8531f863f256e1d50ace4ac0c562"
+  },
+  {
+   "index": 3,
+   "file": "dataset/labels/b03.json",
+   "source": "annot_b03.json",
+   "image": "img/b03.jpg",
+   "buildings": 91,
+   "bytes": 5781,
+   "md5": "08d54bca933a5b9323b8b7be1eb9655d"
+  },
+  {
+   "index": 4,
+   "file": "dataset/labels/b04.json",
+   "source": "annot_b04.json",
+   "image": "img/b04.jpg",
+   "buildings": 89,
+   "bytes": 5651,
+   "md5": "bf53ebcf3371ce45a967bed9b79e44dc"
+  },
+  {
+   "index": 5,
+   "file": "dataset/labels/b05.json",
+   "source": "annot_b05.json",
+   "image": "img/b05.jpg",
+   "buildings": 91,
+   "bytes": 5768,
+   "md5": "b7d4af3febaf6596da33ad101fbb9c86"
+  },
+  {
+   "index": 6,
+   "file": "dataset/labels/b06.json",
+   "source": "annot_b06.json",
+   "image": "img/b06.jpg",
+   "buildings": 91,
+   "bytes": 5782,
+   "md5": "fdd367687e40260f726d02ac6ca07365"
+  },
+  {
+   "index": 7,
+   "file": "dataset/labels/b07.json",
+   "source": "annot_b07.json",
+   "image": "img/b07.jpg",
+   "buildings": 90,
+   "bytes": 5718,
+   "md5": "1c952e0327e9bb5e1267699ee7c64fd9"
+  },
+  {
+   "index": 8,
+   "file": "dataset/labels/b08.json",
+   "source": "annot_b08.json",
+   "image": "img/b08.jpg",
+   "buildings": 90,
+   "bytes": 5724,
+   "md5": "25ae920ad97ebf9e4e6cb7d8cea59eb1"
+  },
+  {
+   "index": 9,
+   "file": "dataset/labels/b09.json",
+   "source": "annot_b09.json",
+   "image": "img/b09.jpg",
+   "buildings": 88,
+   "bytes": 5602,
+   "md5": "bb217465b33595ec06208248a278bc1e"
+  },
+  {
+   "index": 10,
+   "file": "dataset/labels/b10.json",
+   "source": "annot_b10.json",
+   "image": "img/b10.jpg",
+   "buildings": 92,
+   "bytes": 5841,
+   "md5": "75603f6d9cf2902e2a079b956aab324a"
+  },
+  {
+   "index": 11,
+   "file": "dataset/labels/b11.json",
+   "source": "annot_b11.json",
+   "image": "img/b11.jpg",
+   "buildings": 93,
+   "bytes": 5895,
+   "md5": "d97d24e69b0c1d6c0e80778944dbf96c"
+  },
+  {
+   "index": 12,
+   "file": "dataset/labels/b12.json",
+   "source": "annot_b12.json",
+   "image": "img/b12.jpg",
+   "buildings": 88,
+   "bytes": 5623,
+   "md5": "f8829034ac460d2eb7dc7786a7ab53b5"
+  },
+  {
+   "index": 13,
+   "file": "dataset/labels/b13.json",
+   "source": "annot_b13.json",
+   "image": "img/b13.jpg",
+   "buildings": 89,
+   "bytes": 5707,
+   "md5": "f7cc5d6f76b286fbdd79a13104b5f27a"
+  },
+  {
+   "index": 14,
+   "file": "dataset/labels/b14.json",
+   "source": "annot_b14.json",
+   "image": "img/b14.jpg",
+   "buildings": 92,
+   "bytes": 5847,
+   "md5": "e4702660f98466b5851c33129974e41c"
+  },
+  {
+   "index": 15,
+   "file": "dataset/labels/b15.json",
+   "source": "annot_b15.json",
+   "image": "img/b15.jpg",
+   "buildings": 89,
+   "bytes": 5658,
+   "md5": "d279fbf3013dbb9774f329414a30b9d9"
+  },
+  {
+   "index": 16,
+   "file": "dataset/labels/b16.json",
+   "source": "annot_b16.json",
+   "image": "img/b16.jpg",
+   "buildings": 91,
+   "bytes": 5804,
+   "md5": "c0ef57451f432708b97eddd73121fa49"
+  },
+  {
+   "index": 17,
+   "file": "dataset/labels/b17.json",
+   "source": "annot_b17.json",
+   "image": "img/b17.jpg",
+   "buildings": 90,
+   "bytes": 5739,
+   "md5": "d67535e64c25671097bffc1badfcd2f9"
+  },
+  {
+   "index": 18,
+   "file": "dataset/labels/b18.json",
+   "source": "annot_b18.json",
+   "image": "img/b18.jpg",
+   "buildings": 91,
+   "bytes": 5797,
+   "md5": "ef7ffc37a9d16292f70ef64ac7ef8b6d"
+  },
+  {
+   "index": 19,
+   "file": "dataset/labels/b19.json",
+   "source": "annot_b19.json",
+   "image": "img/b19.jpg",
+   "buildings": 92,
+   "bytes": 5825,
+   "md5": "0c94be54b814ade71f6fd7ef658a2f53"
+  },
+  {
+   "index": 20,
+   "file": "dataset/labels/b20.json",
+   "source": "annot_b20.json",
+   "image": "img/b20.jpg",
+   "buildings": 91,
+   "bytes": 5812,
+   "md5": "76b404782761ffd385ed78047d03a8c2"
+  }
+ ]
+}

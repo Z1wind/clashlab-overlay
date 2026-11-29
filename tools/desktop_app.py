@@ -3,7 +3,7 @@
 import json, os, sys
 import webview
 
-APP_TITLE = "ClashLab 阵型标注（桌面版 v4.1 · 225 图库）"
+APP_TITLE = "ClashLab 阵型标注（桌面版 v4.4 · 225 图库 + 20 张标注模型）"
 EXPORT_DIR = os.path.join(os.path.expanduser("~"), "Downloads", "ClashLab标注")
 if getattr(sys, "frozen", False):
     APP_BASE = os.path.dirname(os.path.abspath(sys.executable))
@@ -155,7 +155,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 def main():
-    html = resource_path("ClashLabAnnotator_Desktop_v41.html")
+    html = resource_path("ClashLabAnnotator_Desktop_v44.html")
     if not os.path.exists(html):
         html = resource_path("ClashLabAnnotator_HTML_v1.1.html")
     api = Api()
@@ -170,10 +170,11 @@ def main():
             try:
                 title = win.evaluate_js("document.title")
                 imgs = win.evaluate_js("(window.IMGIDS||[]).length")
+                newtype = win.evaluate_js("(typeof SNAME!=='undefined' && SNAME['squad-barracks']) ? (SNAME['squad-barracks']+'|'+((typeof CATS!=='undefined'&&CATS.some(function(c){return c[0]==='TH18/19新建筑';}))?'cat_ok':'cat_missing')) : 'missing'")
                 win.evaluate_js("document.getElementById('tip').textContent")
                 r = api.save_json("smoke_test.json", json.dumps({"ok": True, "title": title, "images": imgs}, ensure_ascii=False))
                 with open(os.path.join(os.path.dirname(sys.executable if getattr(sys, "frozen", False) else __file__), "smoke_result.json"), "w", encoding="utf-8") as f:
-                    json.dump({"title": title, "images": imgs, "save": r}, f, ensure_ascii=False)
+                    json.dump({"title": title, "images": imgs, "newtype": newtype, "save": r}, f, ensure_ascii=False)
                 print("SMOKE_OK", title, imgs, r, flush=True)
             finally:
                 win.destroy()
