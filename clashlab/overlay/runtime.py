@@ -555,6 +555,22 @@ class _Runtime:
             return [[float(p[0]) / cw, float(p[1]) / ch] for p in pts]
         return None
 
+    def _adopt_view_quads_at_start(self):
+        """启动时若已有标注器导出的验收标定，直接采用（用户不用再点四角）。"""
+        try:
+            qn = self._load_view_quads_norm()
+            if not qn:
+                return False
+            old = getattr(self.state, "quad_norm", None)
+            self.state.quad_norm = qn
+            self._build_calib(1280.0, 720.0)
+            self.log("startup: adopted config/view_quads.json (from annotator)"
+                     + (" [override previous]" if old else ""))
+            return True
+        except Exception as e:
+            self.log("startup view_quads adopt fail: %r" % (e,))
+            return False
+
     def _maybe_autograb(self):
         """v9-⑥：info.json 缺失/过期的启动自动抓帧分析——只做代码路径与置位；
         真抓 PrintWindow 留实机阶段（离线不碰游戏窗口）。"""
@@ -802,6 +818,7 @@ def run(root: str, config: dict | None = None) -> None:
         return
     # v9-⑥：启动即查 info.json 缺失/过期（离线仅置位，真抓帧留实机）
     rt._maybe_autograb()
+    rt._adopt_view_quads_at_start()
 
     show = bool(cfg.get("show", False))
     self_check_seconds = float(cfg.get("self_check_seconds", 30))

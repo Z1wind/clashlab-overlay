@@ -1,9 +1,9 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/dist/ClashLabAnnotator_Desktop_v49.html', '.'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/android/assets/img', 'img'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/models/hybrid_gate.onnx', 'models'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/models/hybrid_emb.onnx', 'models'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/models/hybrid_protos.npz', 'models'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/models/hybrid_meta.json', 'models'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/models/hybrid_caps.json', 'models')]
+datas = [('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/dist/ClashLabAnnotator_Desktop_v50.html', '.'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/android/assets/img', 'img'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/models/hybrid_gate.onnx', 'models'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/models/hybrid_emb.onnx', 'models'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/models/hybrid_protos.npz', 'models'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/models/hybrid_meta.json', 'models'), ('C:/Users/Admin（无密码）/Doubao/chats/2026-11-23/new-chat/models/hybrid_caps.json', 'models')]
 binaries = []
-hiddenimports = ['onnxruntime', 'clr', 'webview.platforms.edgechromium', 'tools.preannotate_core', 'clashlab.geo', 'clashlab.assets']
+hiddenimports = ['onnxruntime', 'clr', 'webview.platforms.edgechromium', 'tools.preannotate_core', 'tools.calib_to_overlay', 'clashlab.geo', 'clashlab.assets']
 tmp_ret = collect_all('webview')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('clr_loader')
