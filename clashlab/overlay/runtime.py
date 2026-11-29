@@ -1163,6 +1163,24 @@ def run(root: str, config: dict | None = None) -> None:
                     if not prev.get("hud_arrow_err"):
                         prev["hud_arrow_err"] = True
                         rt.log(f"hud-arrow error: {e!r}")
+                try:
+                    from . import hero_path_hud
+                    _hp = hero_path_hud.load_overlay_plan(rt.root)
+                    if _hp:
+                        _hn = hero_path_hud.draw_hero_plan(dl, rt.calib, _hp, 1280.0, 720.0)
+                        if not prev.get("hud_hero_logged"):
+                            prev["hud_hero_logged"] = True
+                            _hs = _hp.get("summary") or {}
+                            rt.log(f"hud-hero: regions={len(_hp.get('regions') or [])} "
+                                   f"waypoints={len(_hp.get('waypoints') or [])} drawn={_hn} "
+                                   f"targets={_hs.get('targets')} dmg={_hs.get('damage_ratio')}")
+                    elif not prev.get("hud_hero_missing"):
+                        prev["hud_hero_missing"] = True
+                        rt.log("hud-hero: no config/hero_plan_overlay.json")
+                except Exception as e:
+                    if not prev.get("hud_hero_err"):
+                        prev["hud_hero_err"] = True
+                        rt.log(f"hud-hero error: {e!r}")
                 # H4 引擎互斥：llm 只画策略点，local 只画 rank 点，绝不同帧共存；
                 # 切引擎后分支互斥，旧标注下一帧即归零，不留残影
                 if tactics.SEL.get("engine") == "llm":
