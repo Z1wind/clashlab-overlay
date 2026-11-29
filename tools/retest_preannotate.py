@@ -5,7 +5,7 @@ BASE = r'C:\Users\Admin（无密码）\Doubao\chats\2026-11-23\new-chat'
 sys.path.insert(0, BASE)
 import cv2, numpy as np
 from tools.preannotate_core import HybridAnnotator
-d = json.load(open(os.path.join(os.path.expanduser('~'), 'Downloads', 'annot_b03.json'), encoding='utf-8'))
+d = json.load(open(os.path.join(r'C:\Users\Admin（无密码）\Doubao\chats\2026-11-23\new-chat', 'dataset', 'labels', 'b03.json'), encoding='utf-8'))
 img = cv2.imdecode(np.fromfile(os.path.join(BASE, 'android', 'assets', d['image']), np.uint8), cv2.IMREAD_COLOR)
 wn, hn = d['image_size']; quad = [[u*wn, v*hn] for u, v in d['corners_norm']]
 pa = HybridAnnotator(os.path.join(BASE,'models','hybrid_gate.onnx'), os.path.join(BASE,'models','hybrid_emb.onnx'),

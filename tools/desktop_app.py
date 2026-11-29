@@ -3,8 +3,13 @@
 import json, os, sys
 import webview
 
-APP_TITLE = "ClashLab 阵型标注（桌面版 v4.4 · 225 图库 + 20 张标注模型）"
-EXPORT_DIR = os.path.join(os.path.expanduser("~"), "Downloads", "ClashLab标注")
+APP_TITLE = "ClashLab 阵型标注（桌面版 v4.9 · 225 图库 + 25 张标注 + 高亮检查 + 分等级上限）"
+def _default_export_dir():
+    for drive in ("E:\\", "D:\\"):
+        if os.path.isdir(drive):
+            return os.path.join(drive, "ClashLab", "exports")
+    return os.path.join(os.path.expanduser("~"), "Downloads", "ClashLab标注")
+EXPORT_DIR = _default_export_dir()
 if getattr(sys, "frozen", False):
     APP_BASE = os.path.dirname(os.path.abspath(sys.executable))
 else:
@@ -29,6 +34,7 @@ def get_annotator():
             resource_path(os.path.join("models", "hybrid_emb.onnx")),
             resource_path(os.path.join("models", "hybrid_protos.npz")),
             resource_path(os.path.join("models", "hybrid_meta.json")),
+            caps_path=resource_path(os.path.join("models", "hybrid_caps.json")),
         )
     return _ANNOTATOR
 
@@ -64,7 +70,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 
-    def preannotate(self, corners_norm, image_size, image_rel, mode="standard", existing=None):
+    def preannotate(self, corners_norm, image_size, image_rel, mode="standard", existing=None, th=None):
         import time
         try:
             import cv2, numpy as np
@@ -81,7 +87,7 @@ class Api:
                 "recall": (0.70, 0.70, (0.0,)),
                 "precise": (0.90, 0.90, (0.0, 0.5)),  # 少错：半格合并 + 高阈值（b03: P92.5/R81.3/type98.6）
             }.get(mode, (0.85, 0.85, (0.0,)))
-            out = get_annotator().detect(img, quad, gate_th=cfg[0], emb_th=cfg[1], phases=cfg[2])
+            out = get_annotator().detect(img, quad, gate_th=cfg[0], emb_th=cfg[1], phases=cfg[2], th=(int(th) if th else None))
             if existing:
                 ex = [(float(a), float(b)) for a, b in existing]
                 out = [o for o in out if all(abs(o["center"][0]-a) + abs(o["center"][1]-b) > 1.2 for a, b in ex)]
@@ -155,7 +161,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 def main():
-    html = resource_path("ClashLabAnnotator_Desktop_v44.html")
+    html = resource_path("ClashLabAnnotator_Desktop_v49.html")
     if not os.path.exists(html):
         html = resource_path("ClashLabAnnotator_HTML_v1.1.html")
     api = Api()
@@ -170,12 +176,18 @@ def main():
             try:
                 title = win.evaluate_js("document.title")
                 imgs = win.evaluate_js("(window.IMGIDS||[]).length")
-                newtype = win.evaluate_js("(typeof SNAME!=='undefined' && SNAME['squad-barracks']) ? (SNAME['squad-barracks']+'|'+((typeof CATS!=='undefined'&&CATS.some(function(c){return c[0]==='TH18/19新建筑';}))?'cat_ok':'cat_missing')) : 'missing'")
+                newtype = win.evaluate_js("(typeof SNAME!=='undefined' && SNAME['squad-barracks']) ? SNAME['squad-barracks'] : 'missing'")
+                caps = None
+                try:
+                    caps = len((get_annotator().caps16 or {}))
+                except Exception as ex:
+                    caps = "ERR:" + str(ex)[:60]
+                hl = win.evaluate_js("(function(){var b=document.getElementById('btnHl');if(!b)return 'missing';if(typeof hlSet!=='function')return 'nohlSet';hlSet('town-hall');var setr=[window.hlOn,window.hlType,document.getElementById('hlpanel').style.display].join(',');var c=document.getElementById('hlClear');if(!c)return 'nohlClear|set='+setr;c.click();var clr=[window.hlOn,window.hlType,document.getElementById('btnHl').textContent,document.getElementById('hlpanel').style.display].join(',');return 'ok|set='+setr+'|clear='+clr;})()")
                 win.evaluate_js("document.getElementById('tip').textContent")
                 r = api.save_json("smoke_test.json", json.dumps({"ok": True, "title": title, "images": imgs}, ensure_ascii=False))
                 with open(os.path.join(os.path.dirname(sys.executable if getattr(sys, "frozen", False) else __file__), "smoke_result.json"), "w", encoding="utf-8") as f:
-                    json.dump({"title": title, "images": imgs, "newtype": newtype, "save": r}, f, ensure_ascii=False)
-                print("SMOKE_OK", title, imgs, r, flush=True)
+                    json.dump({"title": title, "images": imgs, "newtype": newtype, "hl": hl, "caps": caps, "save": r}, f, ensure_ascii=False)
+                print("SMOKE_OK", title, imgs, newtype, hl, caps, r, flush=True)
             finally:
                 win.destroy()
         win.events.loaded += on_loaded

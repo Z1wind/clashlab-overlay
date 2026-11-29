@@ -75,7 +75,7 @@ class PreAnnotator:
 class HybridAnnotator:
     """门控(有没有建筑) + embedding 最近邻(类型/背景) + 原型。"""
 
-    def __init__(self, gate_path, emb_path, protos_path, meta_path, providers=None):
+    def __init__(self, gate_path, emb_path, protos_path, meta_path, providers=None, caps_path=None):
         import json
         import numpy as np
         import onnxruntime as ort
@@ -92,6 +92,15 @@ class HybridAnnotator:
         self.gate_th = float(meta.get("gate_th", 0.85))
         self.emb_th = float(meta.get("emb_th", 0.85))
         self.building_mask = self.PC != self.bg
+        self.caps_table = {}
+        self.th = 16
+        if caps_path and os.path.exists(caps_path):
+            try:
+                cj = json.load(open(caps_path, encoding="utf-8"))
+                self.caps_table = {int(k): v for k, v in cj.items() if str(k).isdigit()}
+            except Exception:
+                self.caps_table = {}
+        self.caps16 = self.caps_table.get(16)
 
     def _run(self, crops):
         import numpy as np
@@ -102,7 +111,7 @@ class HybridAnnotator:
         eg = np.exp(gp - gp.max(1, keepdims=True)); pg = eg / eg.sum(1, keepdims=True)
         return pg[:, 1], e
 
-    def detect(self, img, quad, gate_th=None, emb_th=None, phases=(0.0,)):
+    def detect(self, img, quad, gate_th=None, emb_th=None, phases=(0.0,), caps=None, th=None):
         import numpy as np
         gate_th = self.gate_th if gate_th is None else gate_th
         emb_th = self.emb_th if emb_th is None else emb_th
@@ -127,9 +136,21 @@ class HybridAnnotator:
                 if bs < emb_th or bs <= bgmax:
                     continue
                 cands.append((bs, int(self.PC[idx]), cx + .5, cy + .5))
+        if caps is False:
+            cap_map = None
+        elif isinstance(caps, dict):
+            cap_map = caps
+        else:
+            cap_map = self.caps_table.get(int(th if th is not None else self.th))
+        type_counts = {}
         cands.sort(reverse=True)
         kept = []
         for c in cands:
+            if cap_map is not None:
+                cname = self.types[c[1]]
+                lim = cap_map.get(cname)
+                if lim is not None and type_counts.get(cname, 0) >= int(lim):
+                    continue
             sz = int((STATS.get(self.types[c[1]]) or {}).get("size") or 2)
             ok = True
             for q in kept:
@@ -139,6 +160,9 @@ class HybridAnnotator:
                     break
             if ok:
                 kept.append(c)
+                if cap_map is not None:
+                    cname = self.types[c[1]]
+                    type_counts[cname] = type_counts.get(cname, 0) + 1
         out = []
         for score, cls, cx, cy in kept:
             out.append({"type": self.types[cls], "score": round(score, 3), "center": [round(cx, 2), round(cy, 2)]})

@@ -6,6 +6,7 @@
   "army-camp",
   "barracks",
   "blacksmith",
+  "bobs-hut",
   "bomb-tower",
   "builder-hut",
   "cannon",
@@ -32,12 +33,13 @@
   "scattershot",
   "spell-factory",
   "spell-tower",
+  "squad-barracks",
   "town-hall",
   "wizard-tower",
   "workshop",
   "x-bow"
  ],
- "bg": 36,
+ "bg": 38,
  "size": 96,
  "gate_th": 0.85,
  "emb_th": 0.85
