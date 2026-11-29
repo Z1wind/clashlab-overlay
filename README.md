@@ -23,12 +23,12 @@
 
 | 交付物 | 状态 |
 |---|---|
-| 桌面标注器 **v5.0**（本地构建） | 225 张图库 · 25 张标注 · 38 类模型 · 类型高亮检查 · 本等级选择（TH15/16） |
+| 桌面标注器 **v5.2** | 225 张图库 · 25 张标注 · 38 类模型 · 类型高亮检查 · 本等级选择（TH15/16） |
 | 识别模型 | `models/versions/v50_32labels`（32 基训练 / 40 类；gate 1,262,664 B / emb 1,360,463 B） |
 | 训练数据 | `dataset/labels` 32 份（TH15 ×10 + TH16 ×22，约 2,900 个建筑实例） |
 | 标注导出 | 桌面版自动写入 `E:\ClashLab\exports`（不再占 C 盘） |
-| EXE | 已发布 v0.3.8（v4.9 + 覆盖层 v1.0）；本地 v5.0 / 覆盖层 v1.2 含标定一键导出与启动自动采用 |
-| 下载 | [Releases v0.3.8](https://github.com/Z1wind/clashlab-overlay/releases/tag/v0.3.8) |
+| EXE | **v0.3.9 已发布**：标注器 v5.2（225,599,006 B，200 张待标注）+ 覆盖层 v1.2（109,353,578 B） |
+| 下载 | [Releases v0.3.9](https://github.com/Z1wind/clashlab-overlay/releases/tag/v0.3.9) |
 
 ## 🆕 今日更新（2026-11-29）
 
@@ -76,9 +76,9 @@
 
 | 文件 | 大小 | 说明 |
 |---|---|---|
-| [ClashLabAnnotator_v4.9.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.8/ClashLabAnnotator_v4.9.exe) | 225,590,952 B | 阵型标注器（225 图库 + 25 张标注模型 + 高亮 + 本等级上限） |
-| [ClashLabOverlay_v1.0.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.8/ClashLabOverlay_v1.0.exe) | 109,353,385 B | 实时覆盖层（巨箭区域 + 英雄走位 HUD） |
-| [ClashLabOverlay_v1.0_config.zip](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.8/ClashLabOverlay_v1.0_config.zip) | 10,947 B | 覆盖层配置包（与 exe 同目录使用） |
+| [ClashLabAnnotator_v5.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v5.2.exe) | 225,599,006 B | 标注器（200 张待标注，已剔除 25 张已标注；v50 模型 32 基/40 类） |
+| [ClashLabOverlay_v1.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2.exe) | 109,353,578 B | 实时覆盖层（巨箭区域 + 英雄走位 + 启动自动采用标定） |
+| [ClashLabOverlay_v1.2_config.zip](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2_config.zip) | 18,041 B | 覆盖层配置包 |
 
 ## 🚀 快速开始
 
