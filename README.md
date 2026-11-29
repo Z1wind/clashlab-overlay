@@ -27,7 +27,8 @@
 | 识别模型 | `models/versions/v49_25labels`（gate 1,262,664 B / emb 1,360,463 B / 38 类） |
 | 训练数据 | `dataset/labels` 25 份（TH15 ×5 + TH16 ×20，共 2,280 个建筑实例） |
 | 标注导出 | 桌面版自动写入 `E:\ClashLab\exports`（不再占 C 盘） |
-| EXE | 按需构建（本地 v4.8 已打包，v4.9 待打包） |
+| EXE | **v0.3.8 已发布**：标注器 v4.9（225,590,952 B）+ 覆盖层 v1.0（109,353,385 B） |
+| 下载 | [Releases v0.3.8](https://github.com/Z1wind/clashlab-overlay/releases/tag/v0.3.8) |
 
 ## 🆕 今日更新（2026-11-29）
 
@@ -68,6 +69,14 @@
 | 🎯 穿云箭区域候选 | 候选线聚类成区域（方位+扇区+覆盖），排序去重给 2–4 个候选 |
 | ⚡ 实时 HUD 叠加 | Win32 22fps / scrcpy 18fps / ADB 兜底；HUD 直接画走位与区域 |
 
+
+## 📦 下载
+
+| 文件 | 大小 | 说明 |
+|---|---|---|
+| [ClashLabAnnotator_v4.9.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.8/ClashLabAnnotator_v4.9.exe) | 225,590,952 B | 阵型标注器（225 图库 + 25 张标注模型 + 高亮 + 本等级上限） |
+| [ClashLabOverlay_v1.0.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.8/ClashLabOverlay_v1.0.exe) | 109,353,385 B | 实时覆盖层（巨箭区域 + 英雄走位 HUD） |
+| [ClashLabOverlay_v1.0_config.zip](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.8/ClashLabOverlay_v1.0_config.zip) | 10,947 B | 覆盖层配置包（与 exe 同目录使用） |
 
 ## 🚀 快速开始
 

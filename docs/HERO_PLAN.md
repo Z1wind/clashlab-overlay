@@ -52,6 +52,10 @@ python run_overlay.py --show --mode HUD --always-on-top --run-seconds 8
 - 飞龙公爵反伤/冰冻数值为参数化近似（官方只给装备 HP）
 - 叠加位置依赖四角标定；live_cli 用 `--layout` 时是占位坐标，正式使用请先标定当前阵型
 - scrcpy 通道在 Windows 实测通过；Linux/macOS 逻辑跨平台但未实跑
+- 自动标定未通过验收：`calib.detect_village_quad`（草地轮廓法）在 25 张标注图上与人工四角
+  平均误差 83 格（中位 79、最大 174），草地边界 != 44x44 场地边界，不能直接用于实时叠加；
+  需要专门的场地检测器（墙线/红区）后续再做
+- 当前实时叠加依赖人工四角标定（标注器点 4 角）
 - Win32Frame 仅 Windows；scrcpy 需要 adb + scrcpy-server（已放 tools/vendor/）
 
 ## 测试

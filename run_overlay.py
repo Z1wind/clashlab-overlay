@@ -17,7 +17,8 @@ def main():
     from clashlab import __version__
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", action="version", version="ClashLab " + __version__)
-    ap.add_argument("--root", default=os.path.dirname(os.path.abspath(__file__)))
+    _default_root = (os.path.dirname(os.path.abspath(sys.executable)) if getattr(sys, 'frozen', False) else os.path.dirname(os.path.abspath(__file__)))
+    ap.add_argument("--root", default=_default_root)
     ap.add_argument("--show", action="store_true", help="可见覆盖层（默认不可见自检）")
     ap.add_argument("--seconds", type=float, default=None, help="自检模式退出秒数")
     ap.add_argument("--run-seconds", type=float, default=None, help="可见模式运行秒数后退出")
