@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-11-29T14:02:38",
- "source": "Downloads latest 13 + archived b14-b20",
+ "updated_at": "2026-11-29T22:46:59",
+ "source": "dataset/labels 全量重建（32 份；TH15=10, TH16=22）",
  "labels": [
   {
    "file": "dataset/labels/b01.json",
@@ -107,6 +107,22 @@
    "md5": "1d97f671bb2d68711c6b239ad4751fcf"
   },
   {
+   "file": "dataset/labels/b130.json",
+   "image": "img/w097.jpg",
+   "buildings": 95,
+   "types": 38,
+   "bytes": 6140,
+   "md5": "dc346cc02e281e7be6f79c0d3a161e98"
+  },
+  {
+   "file": "dataset/labels/b131.json",
+   "image": "img/w098.jpg",
+   "buildings": 90,
+   "types": 36,
+   "bytes": 5866,
+   "md5": "c9936d4463bf3296fe0f918cb6c274fb"
+  },
+  {
    "file": "dataset/labels/b14.json",
    "image": "img/b14.jpg",
    "buildings": 92,
@@ -161,6 +177,86 @@
    "types": 35,
    "bytes": 5812,
    "md5": "76b404782761ffd385ed78047d03a8c2"
+  },
+  {
+   "file": "dataset/labels/b58.json",
+   "image": "img/w025.jpg",
+   "buildings": 88,
+   "types": 32,
+   "bytes": 5536,
+   "md5": "8d126024036383116410d2a1c836840a"
+  },
+  {
+   "file": "dataset/labels/b59.json",
+   "image": "img/w026.jpg",
+   "buildings": 92,
+   "types": 33,
+   "bytes": 5870,
+   "md5": "dc39a11ea7c20227e903363a4eea1935"
+  },
+  {
+   "file": "dataset/labels/b60.json",
+   "image": "img/w027.jpg",
+   "buildings": 91,
+   "types": 33,
+   "bytes": 5763,
+   "md5": "a4996122a3aba22cbb5e3eff23fce056"
+  },
+  {
+   "file": "dataset/labels/b61.json",
+   "image": "img/w028.jpg",
+   "buildings": 86,
+   "types": 29,
+   "bytes": 5503,
+   "md5": "a62d0591bb3ce0b2a8cfce1d90cb6ff9"
+  },
+  {
+   "file": "dataset/labels/b62.json",
+   "image": "img/w029.jpg",
+   "buildings": 95,
+   "types": 35,
+   "bytes": 6018,
+   "md5": "c67df6804c6e3a180adec317c5f0e029"
+  },
+  {
+   "file": "dataset/labels/b82.json",
+   "image": "img/w049.jpg",
+   "buildings": 92,
+   "types": 32,
+   "bytes": 5862,
+   "md5": "dc04f0c2826a56123ab801ad2e820afb"
+  },
+  {
+   "file": "dataset/labels/b83.json",
+   "image": "img/w050.jpg",
+   "buildings": 96,
+   "types": 34,
+   "bytes": 6095,
+   "md5": "1e3ed7c1b07ba87be059ac22f3f4deaa"
+  },
+  {
+   "file": "dataset/labels/b84.json",
+   "image": "img/w051.jpg",
+   "buildings": 96,
+   "types": 32,
+   "bytes": 6081,
+   "md5": "711ffa42f56a39bd369919fb69cee6a7"
+  },
+  {
+   "file": "dataset/labels/b85.json",
+   "image": "img/w052.jpg",
+   "buildings": 93,
+   "types": 32,
+   "bytes": 5907,
+   "md5": "d496a2a5555a64d3a288364a1ecd1ceb"
+  },
+  {
+   "file": "dataset/labels/b86.json",
+   "image": "img/w053.jpg",
+   "buildings": 92,
+   "types": 33,
+   "bytes": 5845,
+   "md5": "800a92b01f347c9b19060301a730880f"
   }
  ]
 }

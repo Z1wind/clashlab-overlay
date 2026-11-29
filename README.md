@@ -24,8 +24,8 @@
 | 交付物 | 状态 |
 |---|---|
 | 桌面标注器 **v5.0**（本地构建） | 225 张图库 · 25 张标注 · 38 类模型 · 类型高亮检查 · 本等级选择（TH15/16） |
-| 识别模型 | `models/versions/v49_25labels`（gate 1,262,664 B / emb 1,360,463 B / 38 类） |
-| 训练数据 | `dataset/labels` 25 份（TH15 ×5 + TH16 ×20，共 2,280 个建筑实例） |
+| 识别模型 | `models/versions/v50_32labels`（32 基训练 / 40 类；gate 1,262,664 B / emb 1,360,463 B） |
+| 训练数据 | `dataset/labels` 32 份（TH15 ×10 + TH16 ×22，约 2,900 个建筑实例） |
 | 标注导出 | 桌面版自动写入 `E:\ClashLab\exports`（不再占 C 盘） |
 | EXE | 已发布 v0.3.8（v4.9 + 覆盖层 v1.0）；本地 v5.0 / 覆盖层 v1.2 含标定一键导出与启动自动采用 |
 | 下载 | [Releases v0.3.8](https://github.com/Z1wind/clashlab-overlay/releases/tag/v0.3.8) |
@@ -42,6 +42,7 @@
 - **实时 HUD 叠加**：hero_path_hud 把走位/区域画进覆盖层（实测 60.39fps，hud-hero 绘制 7 个元素）
 - **跨平台抓帧**：Win32 PrintWindow 22fps、scrcpy H264 18fps、ADB raw 3.5fps，自动选通道
 - **标定傻瓜化**：标注器点四角 →「导出 HUD 标定」→ 覆盖层启动自动采用，见 [docs/CALIB_FLOW.md](docs/CALIB_FLOW.md)
+- **v50 模型（32 基/40 类）**：TH16 P 0.710→0.793、T 0.980→0.992；TH15 P 0.659→0.792、R 0.394→0.620；新增 firespitter / multi-gear-tower 类，caps 按数据重算
 
 ## 🧠 识别模型现状
 

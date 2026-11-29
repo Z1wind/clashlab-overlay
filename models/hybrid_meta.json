@@ -18,6 +18,7 @@
   "eagle-artillery",
   "elixir-collector",
   "elixir-storage",
+  "firespitter",
   "gold-mine",
   "gold-storage",
   "helper-hut",
@@ -28,6 +29,7 @@
   "monolith",
   "mortar",
   "multi-archer-tower",
+  "multi-gear-tower",
   "pet-house",
   "ricochet-cannon",
   "scattershot",
@@ -39,7 +41,7 @@
   "workshop",
   "x-bow"
  ],
- "bg": 38,
+ "bg": 40,
  "size": 96,
  "gate_th": 0.85,
  "emb_th": 0.85
