@@ -1,183 +1,164 @@
 {
- "created_at": "2026-11-29T10:54:06",
+ "updated_at": "2026-11-29T14:02:38",
+ "source": "Downloads latest 13 + archived b14-b20",
  "labels": [
   {
-   "index": 1,
    "file": "dataset/labels/b01.json",
-   "source": "annot_b01 (1).json",
-   "image": "img/b01.jpg",
-   "buildings": 90,
-   "bytes": 5751,
-   "md5": "23dee053b1c149eac125f0b7c00df53d"
+   "image": "img/b21.jpg",
+   "buildings": 88,
+   "types": 37,
+   "bytes": 6232,
+   "md5": "5b4eaeb1bb02a2b19c6be0a2ead70e52"
   },
   {
-   "index": 2,
    "file": "dataset/labels/b02.json",
-   "source": "annot_b02 (1).json",
-   "image": "img/b02.jpg",
+   "image": "img/b22.jpg",
    "buildings": 92,
-   "bytes": 5868,
-   "md5": "b54e8531f863f256e1d50ace4ac0c562"
+   "types": 37,
+   "bytes": 6514,
+   "md5": "a3275e569e0d52dbe53cc4a84bd67710"
   },
   {
-   "index": 3,
    "file": "dataset/labels/b03.json",
-   "source": "annot_b03.json",
-   "image": "img/b03.jpg",
-   "buildings": 91,
-   "bytes": 5781,
-   "md5": "08d54bca933a5b9323b8b7be1eb9655d"
+   "image": "img/b23.jpg",
+   "buildings": 90,
+   "types": 35,
+   "bytes": 6345,
+   "md5": "c7a45e65c322149cf4a2433f8ec3a10d"
   },
   {
-   "index": 4,
    "file": "dataset/labels/b04.json",
-   "source": "annot_b04.json",
-   "image": "img/b04.jpg",
-   "buildings": 89,
-   "bytes": 5651,
-   "md5": "bf53ebcf3371ce45a967bed9b79e44dc"
-  },
-  {
-   "index": 5,
-   "file": "dataset/labels/b05.json",
-   "source": "annot_b05.json",
-   "image": "img/b05.jpg",
-   "buildings": 91,
-   "bytes": 5768,
-   "md5": "b7d4af3febaf6596da33ad101fbb9c86"
-  },
-  {
-   "index": 6,
-   "file": "dataset/labels/b06.json",
-   "source": "annot_b06.json",
-   "image": "img/b06.jpg",
-   "buildings": 91,
-   "bytes": 5782,
-   "md5": "fdd367687e40260f726d02ac6ca07365"
-  },
-  {
-   "index": 7,
-   "file": "dataset/labels/b07.json",
-   "source": "annot_b07.json",
-   "image": "img/b07.jpg",
-   "buildings": 90,
-   "bytes": 5718,
-   "md5": "1c952e0327e9bb5e1267699ee7c64fd9"
-  },
-  {
-   "index": 8,
-   "file": "dataset/labels/b08.json",
-   "source": "annot_b08.json",
-   "image": "img/b08.jpg",
-   "buildings": 90,
-   "bytes": 5724,
-   "md5": "25ae920ad97ebf9e4e6cb7d8cea59eb1"
-  },
-  {
-   "index": 9,
-   "file": "dataset/labels/b09.json",
-   "source": "annot_b09.json",
-   "image": "img/b09.jpg",
-   "buildings": 88,
-   "bytes": 5602,
-   "md5": "bb217465b33595ec06208248a278bc1e"
-  },
-  {
-   "index": 10,
-   "file": "dataset/labels/b10.json",
-   "source": "annot_b10.json",
-   "image": "img/b10.jpg",
-   "buildings": 92,
-   "bytes": 5841,
-   "md5": "75603f6d9cf2902e2a079b956aab324a"
-  },
-  {
-   "index": 11,
-   "file": "dataset/labels/b11.json",
-   "source": "annot_b11.json",
-   "image": "img/b11.jpg",
+   "image": "img/b24.jpg",
    "buildings": 93,
-   "bytes": 5895,
-   "md5": "d97d24e69b0c1d6c0e80778944dbf96c"
+   "types": 37,
+   "bytes": 6567,
+   "md5": "2a31137d424f5e970c6234aa8af70462"
   },
   {
-   "index": 12,
+   "file": "dataset/labels/b05.json",
+   "image": "img/b25.jpg",
+   "buildings": 90,
+   "types": 36,
+   "bytes": 6370,
+   "md5": "71c40d91e73fe81e64a012d7da320d79"
+  },
+  {
+   "file": "dataset/labels/b06.json",
+   "image": "img/b26.jpg",
+   "buildings": 92,
+   "types": 37,
+   "bytes": 6505,
+   "md5": "c19ffcde7785f57e01c06b2adcfc4339"
+  },
+  {
+   "file": "dataset/labels/b07.json",
+   "image": "img/b27.jpg",
+   "buildings": 90,
+   "types": 34,
+   "bytes": 6402,
+   "md5": "01ed25655b69cf9994c1c83f46b73583"
+  },
+  {
+   "file": "dataset/labels/b08.json",
+   "image": "img/b28.jpg",
+   "buildings": 90,
+   "types": 35,
+   "bytes": 6356,
+   "md5": "c5901a762d33a9c1fee8c22c3a40926e"
+  },
+  {
+   "file": "dataset/labels/b09.json",
+   "image": "img/b29.jpg",
+   "buildings": 93,
+   "types": 37,
+   "bytes": 6575,
+   "md5": "a89e970eab3d1bf2115e8605015f9ec5"
+  },
+  {
+   "file": "dataset/labels/b10.json",
+   "image": "img/b30.jpg",
+   "buildings": 91,
+   "types": 35,
+   "bytes": 6431,
+   "md5": "93cf68a73c953418a83b4acfa7162ba3"
+  },
+  {
+   "file": "dataset/labels/b11.json",
+   "image": "img/b31.jpg",
+   "buildings": 96,
+   "types": 36,
+   "bytes": 6760,
+   "md5": "7393eda7f33cd085498f073c6d55bd71"
+  },
+  {
    "file": "dataset/labels/b12.json",
-   "source": "annot_b12.json",
-   "image": "img/b12.jpg",
-   "buildings": 88,
-   "bytes": 5623,
-   "md5": "f8829034ac460d2eb7dc7786a7ab53b5"
+   "image": "img/b32.jpg",
+   "buildings": 94,
+   "types": 37,
+   "bytes": 6622,
+   "md5": "cdfbb3122533885d7afa845b9a28ebc1"
   },
   {
-   "index": 13,
    "file": "dataset/labels/b13.json",
-   "source": "annot_b13.json",
-   "image": "img/b13.jpg",
-   "buildings": 89,
-   "bytes": 5707,
-   "md5": "f7cc5d6f76b286fbdd79a13104b5f27a"
+   "image": "img/b33.jpg",
+   "buildings": 93,
+   "types": 35,
+   "bytes": 6563,
+   "md5": "1d97f671bb2d68711c6b239ad4751fcf"
   },
   {
-   "index": 14,
    "file": "dataset/labels/b14.json",
-   "source": "annot_b14.json",
    "image": "img/b14.jpg",
    "buildings": 92,
+   "types": 36,
    "bytes": 5847,
    "md5": "e4702660f98466b5851c33129974e41c"
   },
   {
-   "index": 15,
    "file": "dataset/labels/b15.json",
-   "source": "annot_b15.json",
    "image": "img/b15.jpg",
    "buildings": 89,
+   "types": 34,
    "bytes": 5658,
    "md5": "d279fbf3013dbb9774f329414a30b9d9"
   },
   {
-   "index": 16,
    "file": "dataset/labels/b16.json",
-   "source": "annot_b16.json",
    "image": "img/b16.jpg",
    "buildings": 91,
+   "types": 34,
    "bytes": 5804,
    "md5": "c0ef57451f432708b97eddd73121fa49"
   },
   {
-   "index": 17,
    "file": "dataset/labels/b17.json",
-   "source": "annot_b17.json",
    "image": "img/b17.jpg",
    "buildings": 90,
+   "types": 33,
    "bytes": 5739,
    "md5": "d67535e64c25671097bffc1badfcd2f9"
   },
   {
-   "index": 18,
    "file": "dataset/labels/b18.json",
-   "source": "annot_b18.json",
    "image": "img/b18.jpg",
    "buildings": 91,
+   "types": 34,
    "bytes": 5797,
    "md5": "ef7ffc37a9d16292f70ef64ac7ef8b6d"
   },
   {
-   "index": 19,
    "file": "dataset/labels/b19.json",
-   "source": "annot_b19.json",
    "image": "img/b19.jpg",
    "buildings": 92,
+   "types": 35,
    "bytes": 5825,
    "md5": "0c94be54b814ade71f6fd7ef658a2f53"
   },
   {
-   "index": 20,
    "file": "dataset/labels/b20.json",
-   "source": "annot_b20.json",
    "image": "img/b20.jpg",
    "buildings": 91,
+   "types": 35,
    "bytes": 5812,
    "md5": "76b404782761ffd385ed78047d03a8c2"
   }
