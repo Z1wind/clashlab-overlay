@@ -251,3 +251,10 @@
 - v3.1：新增「导入图片…」（任意网图/截图 → clashlab_imports/），预标注按真实尺寸；修复 img/ 路径 join bug
 - v3.1 验证：sha256 d7d52fb1…（Release digest 一致）；smoke 预标注 85/100/77、补充 75、导入 ok、53 图页面保存 ok
 - 其他源探测：cocbases.com API/页面被 SSL/403 拦截；media.oneclash.com 只有缩略图(72KB)；clashspot 403 → TH16 可用源只有 33 张
+
+## v4.0：177 张阵型大图库（2026-11-29 09:20）
+- 抓取 TH12-TH17 war/defence 共 144 张（clashofclans-layouts.com，1280 宽，去重后）
+- 图库构成：TH16 33 张 + TH12-17 144 张 = 177 张；旧 20 张原图从图库剔除（文件保留供训练）
+- EXE：201,077,788 B，md5 AE7CC1BD…，sha256 504c8066…（Release 上传 201/下载 md5 一致）
+- smoke：页面 177 图加载+保存 ok；预标注 85/100/77；补充 75；导入 ok
+- 已知限制：预标注模型仍为 TH16 训练版，在 TH12-15 图上会有漏检
