@@ -3,7 +3,7 @@
 import json, os, sys
 import webview
 
-APP_TITLE = "ClashLab 阵型标注（桌面版 v5.5 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
+APP_TITLE = "ClashLab 阵型标注（桌面版 v5.6 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
 def _default_export_dir():
     for drive in ("E:\\", "D:\\"):
         if os.path.isdir(drive):
@@ -81,6 +81,7 @@ class Api:
                 return {"ok": False, "error": "image not found: " + img_path}
             wn, hn = float(image_size[0]), float(image_size[1])
             quad = [[float(u) * wn, float(v) * hn] for u, v in corners_norm]
+            from clashlab.anchors import cell_center_to_tile
             t0 = time.time()
             # 2026-11-30 调参：双相位扫描 + 降阈值（6 张 TH16 实测 P .809→.789 / R .603→.738 / F1 .691→.763）
             cfg = {
@@ -95,10 +96,9 @@ class Api:
             ms = int((time.time() - t0) * 1000)
             buildings = []
             for o in out:
-                size = int((STATS.get(o["type"]) or {}).get("size") or 2)
                 cx, cy = o["center"]
-                tx = int(round(cx - size / 2.0))
-                ty = int(round(cy - size / 2.0))
+                # 模型锚点=格子中心（label tile 为占地左上角）：tile = floor(center)
+                tx, ty = cell_center_to_tile(cx, cy)
                 if tx < 0 or ty < 0 or tx > 43 or ty > 43:
                     continue
                 buildings.append({"type": o["type"], "tile": [tx, ty]})
@@ -119,6 +119,7 @@ class Api:
             wn, hn = float(image_size[0]), float(image_size[1])
             quad = [[float(u) * wn, float(v) * hn] for u, v in corners_norm]
             t0 = time.time()
+            from clashlab.anchors import cell_center_to_tile
             out = get_annotator().detect(img, quad, gate_th=0.45, emb_th=0.60,
                                         phases=(0.0, 0.5), th=(int(th) if th else None))
             ex = [(float(a), float(b)) for a, b in (existing or [])]
@@ -127,8 +128,7 @@ class Api:
                 cx, cy = o["center"]
                 if any(abs(cx - a) + abs(cy - b) <= 1.2 for a, b in ex):
                     continue
-                size = int((STATS.get(o["type"]) or {}).get("size") or 2)
-                tx = int(round(cx - size / 2.0)); ty = int(round(cy - size / 2.0))
+                tx, ty = cell_center_to_tile(cx, cy)
                 if tx < 0 or ty < 0 or tx > 43 or ty > 43:
                     continue
                 cand.append({"type": o["type"], "tile": [tx, ty], "center": [cx, cy]})
@@ -210,7 +210,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 def main():
-    html = resource_path("ClashLabAnnotator_Desktop_v55.html")
+    html = resource_path("ClashLabAnnotator_Desktop_v56.html")
     if not os.path.exists(html):
         html = resource_path("ClashLabAnnotator_HTML_v1.1.html")
     api = Api()
