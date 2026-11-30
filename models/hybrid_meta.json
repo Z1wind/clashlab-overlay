@@ -44,5 +44,7 @@
  "bg": 40,
  "size": 96,
  "gate_th": 0.85,
- "emb_th": 0.85
+ "emb_th": 0.85,
+ "refine_peaks": true,
+ "gate_version": "hard-neighborhood"
 }

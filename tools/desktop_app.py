@@ -3,7 +3,7 @@
 import json, os, sys
 import webview
 
-APP_TITLE = "ClashLab 阵型标注（桌面版 v5.9 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
+APP_TITLE = "ClashLab 阵型标注（桌面版 v6.1 · 居中修正 + 25 张标注 + 高亮检查 + 分等级上限）"
 def _default_export_dir():
     for drive in ("E:\\", "D:\\"):
         if os.path.isdir(drive):
@@ -217,7 +217,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 def main():
-    html = resource_path("ClashLabAnnotator_Desktop_v59.html")
+    html = resource_path("ClashLabAnnotator_Desktop_v61.html")
     if not os.path.exists(html):
         html = resource_path("ClashLabAnnotator_HTML_v1.1.html")
     api = Api()

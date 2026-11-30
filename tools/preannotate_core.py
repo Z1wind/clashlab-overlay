@@ -103,6 +103,7 @@ class HybridAnnotator:
         self.caps16 = self.caps_table.get(16)
         self.gate_offset = bool(meta.get("gate_offset")) if isinstance(meta, dict) else False
         self.gate_bin = bool(meta.get("gate_bin")) if isinstance(meta, dict) else False
+        self.refine_peaks = bool((meta or {}).get("refine_peaks")) if isinstance(meta, dict) else False
         self.offset_bins = list((meta or {}).get("offset_bins") or []) if isinstance(meta, dict) else []
 
     def _run_gate_off(self, crops):
@@ -230,7 +231,38 @@ class HybridAnnotator:
                     continue
                 cands.append((bs, int(self.PC[idx]), cx + .5, cy + .5))
         cap_map = self._cap_map(caps, th)
-        return self._greedy(cands, cap_map)
+        kept = self._greedy(cands, cap_map)
+        if getattr(self, "refine_peaks", False) and kept:
+            kept = self._refine_peak_centers(img, cal, kept)
+        return kept
+
+    def _refine_peak_centers(self, img, cal, cands):
+        import numpy as np
+        offs = [(ox, oy) for ox in (-1.0, -0.5, 0.0, 0.5, 1.0) for oy in (-1.0, -0.5, 0.0, 0.5, 1.0)]
+        pts = [(c["center"][0] + ox, c["center"][1] + oy) for c in cands for (ox, oy) in offs]
+        crops = [_crop(img, cal, px - .5, py - .5, self.size) for (px, py) in pts]
+        probs = np.zeros(len(crops), dtype=np.float32)
+        B = 256
+        gi = self.gate.get_inputs()[0].name
+        for i in range(0, len(crops), B):
+            chunk = crops[i:i + B]
+            x = np.stack(chunk)[:, :, :, ::-1].astype(np.float32) / 255.0
+            x = np.transpose(x, (0, 3, 1, 2))
+            g = self.gate.run(None, {gi: x})[0]
+            eg = np.exp(g - g.max(1, keepdims=True))
+            pg = eg / eg.sum(1, keepdims=True)
+            probs[i:i + len(chunk)] = pg[:, 1]
+        block = probs.reshape(len(cands), len(offs))
+        out = []
+        for k, c in enumerate(cands):
+            row = block[k]
+            bi = int(row.argmax())
+            if float(row[bi]) > float(row[12]) + 0.03:
+                ox, oy = offs[bi]
+                c = dict(c)
+                c["center"] = [c["center"][0] + ox, c["center"][1] + oy]
+            out.append(c)
+        return out
 
     def _cap_map(self, caps, th):
         if caps is False:
