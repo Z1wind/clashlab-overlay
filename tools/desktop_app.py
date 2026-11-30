@@ -3,7 +3,7 @@
 import json, os, sys
 import webview
 
-APP_TITLE = "ClashLab 阵型标注（桌面版 v5.4 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
+APP_TITLE = "ClashLab 阵型标注（桌面版 v5.5 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
 def _default_export_dir():
     for drive in ("E:\\", "D:\\"):
         if os.path.isdir(drive):
@@ -106,6 +106,36 @@ class Api:
         except Exception as e:
             return {"ok": False, "error": str(e)}
 
+    def suggest_missing(self, corners_norm, image_size, image_rel, existing=None, th=None):
+        """低阈值补漏候选：返回当前建筑之外疑似漏标的建筑（青色虚线圈）。"""
+        import time
+        try:
+            import cv2, numpy as np
+            from clashlab.assets import STATS
+            img_path = resolve_image_path(str(image_rel))
+            img = cv2.imdecode(np.fromfile(img_path, np.uint8), cv2.IMREAD_COLOR)
+            if img is None:
+                return {"ok": False, "error": "image not found"}
+            wn, hn = float(image_size[0]), float(image_size[1])
+            quad = [[float(u) * wn, float(v) * hn] for u, v in corners_norm]
+            t0 = time.time()
+            out = get_annotator().detect(img, quad, gate_th=0.45, emb_th=0.60,
+                                        phases=(0.0, 0.5), th=(int(th) if th else None))
+            ex = [(float(a), float(b)) for a, b in (existing or [])]
+            cand = []
+            for o in out:
+                cx, cy = o["center"]
+                if any(abs(cx - a) + abs(cy - b) <= 1.2 for a, b in ex):
+                    continue
+                size = int((STATS.get(o["type"]) or {}).get("size") or 2)
+                tx = int(round(cx - size / 2.0)); ty = int(round(cy - size / 2.0))
+                if tx < 0 or ty < 0 or tx > 43 or ty > 43:
+                    continue
+                cand.append({"type": o["type"], "tile": [tx, ty], "center": [cx, cy]})
+            return {"ok": True, "buildings": cand, "ms": int((time.time() - t0) * 1000)}
+        except Exception as e:
+            return {"ok": False, "error": str(e)[:200]}
+
     def export_hud_calib(self, corners_norm, image_size):
         """把四角标定写成覆盖层可读的 config/view_quads.json。"""
         import sys as _sys
@@ -180,7 +210,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 def main():
-    html = resource_path("ClashLabAnnotator_Desktop_v54.html")
+    html = resource_path("ClashLabAnnotator_Desktop_v55.html")
     if not os.path.exists(html):
         html = resource_path("ClashLabAnnotator_HTML_v1.1.html")
     api = Api()
@@ -201,6 +231,12 @@ def main():
                     ocv = win.evaluate_js("JSON.stringify(window.__orderCorners([[0.0,0.5],[0.5,0.0],[1.0,0.5],[0.5,1.0]]))")          
                 except Exception as ex:
                     ocv = "ERR:" + str(ex)[:80]
+                sug = None
+                try:
+                    _sg = api.suggest_missing([[0.106, 0.51], [0.491, -0.104], [0.875, 0.508], [0.489, 1.133]], [1600, 735], "img/b23.jpg", [], 16)
+                    sug = len((_sg or {}).get("buildings") or []) if _sg.get("ok") else _sg.get("error")
+                except Exception as ex:
+                    sug = "ERR:" + str(ex)[:80]
                 pan = None
                 try:
                     _pr = api.preannotate([[0.106, 0.51], [0.491, -0.104], [0.875, 0.508], [0.489, 1.133]], [1600, 735], "img/b23.jpg", "standard", None, 16)
@@ -222,8 +258,8 @@ def main():
                 win.evaluate_js("document.getElementById('tip').textContent")
                 r = api.save_json("smoke_test.json", json.dumps({"ok": True, "title": title, "images": imgs}, ensure_ascii=False))
                 with open(os.path.join(os.path.dirname(sys.executable if getattr(sys, "frozen", False) else __file__), "smoke_result.json"), "w", encoding="utf-8") as f:
-                    json.dump({"title": title, "images": imgs, "newtype": newtype, "hl": hl, "caps": caps, "cal": cal, "th": thv, "oc": ocv, "pre": pan, "save": r}, f, ensure_ascii=False)
-                print("SMOKE_OK", title, imgs, newtype, hl, caps, cal, thv, ocv, pan, r, flush=True)
+                    json.dump({"title": title, "images": imgs, "newtype": newtype, "hl": hl, "caps": caps, "cal": cal, "th": thv, "oc": ocv, "pre": pan, "sug": sug, "save": r}, f, ensure_ascii=False)
+                print("SMOKE_OK", title, imgs, newtype, hl, caps, cal, thv, ocv, pan, sug, r, flush=True)
             finally:
                 win.destroy()
         win.events.loaded += on_loaded
