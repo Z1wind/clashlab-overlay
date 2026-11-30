@@ -23,11 +23,11 @@
 
 | 交付物 | 状态 |
 |---|---|
-| 桌面标注器 **v5.2** | 225 张图库 · 25 张标注 · 38 类模型 · 类型高亮检查 · 本等级选择（TH15/16） |
+| 桌面标注器 **v5.3** | 225 张图库 · 25 张标注 · 38 类模型 · 类型高亮检查 · 本等级选择（TH15/16） |
 | 识别模型 | `models/versions/v50_32labels`（32 基训练 / 40 类；gate 1,262,664 B / emb 1,360,463 B） |
 | 训练数据 | `dataset/labels` 32 份（TH15 ×10 + TH16 ×22，约 2,900 个建筑实例） |
 | 标注导出 | 桌面版自动写入 `E:\ClashLab\exports`（不再占 C 盘） |
-| EXE | **v0.3.9 已发布**：标注器 v5.2（225,599,006 B，200 张待标注）+ 覆盖层 v1.2（109,353,578 B） |
+| EXE | **v0.3.9 已发布**：标注器 v5.3（225,600,849 B，200 张待标注 + 四角顺序自动纠正）+ 覆盖层 v1.2（109,353,578 B） |
 | 下载 | [Releases v0.3.9](https://github.com/Z1wind/clashlab-overlay/releases/tag/v0.3.9) |
 
 ## 🆕 今日更新（2026-11-29）
@@ -42,6 +42,7 @@
 - **实时 HUD 叠加**：hero_path_hud 把走位/区域画进覆盖层（实测 60.39fps，hud-hero 绘制 7 个元素）
 - **跨平台抓帧**：Win32 PrintWindow 22fps、scrcpy H264 18fps、ADB raw 3.5fps，自动选通道
 - **标定傻瓜化**：标注器点四角 →「导出 HUD 标定」→ 覆盖层启动自动采用，见 [docs/CALIB_FLOW.md](docs/CALIB_FLOW.md)
+- **v5.3 修复**：v5.2 的四角按「点击顺序」当上/右/下/左，点错顺序会把预标注整体旋转 90°（实测偏移 337.6px）；v5.3 第 4 点落下后几何重排，任意顺序结果一致（偏移 0.00px）
 - **v50 模型（32 基/40 类）**：TH16 P 0.710→0.793、T 0.980→0.992；TH15 P 0.659→0.792、R 0.394→0.620；新增 firespitter / multi-gear-tower 类，caps 按数据重算
 
 ## 🧠 识别模型现状
@@ -76,7 +77,7 @@
 
 | 文件 | 大小 | 说明 |
 |---|---|---|
-| [ClashLabAnnotator_v5.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v5.2.exe) | 225,599,006 B | 标注器（200 张待标注，已剔除 25 张已标注；v50 模型 32 基/40 类） |
+| [ClashLabAnnotator_v5.3.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v5.3.exe) | 225,600,849 B | 标注器（200 张待标注；四角顺序任意点自动纠正；v50 模型 32 基/40 类） |
 | [ClashLabOverlay_v1.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2.exe) | 109,353,578 B | 实时覆盖层（巨箭区域 + 英雄走位 + 启动自动采用标定） |
 | [ClashLabOverlay_v1.2_config.zip](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2_config.zip) | 18,041 B | 覆盖层配置包 |
 
