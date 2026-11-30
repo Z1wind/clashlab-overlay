@@ -39,7 +39,7 @@ class PreAnnotator:
 
     def detect(self, img, quad, gate_th=0.5, score_th=0.5):
         cal = Calib.from_quad(np.float32(quad), n=44)
-        cells = [(cx, cy) for cx in range(2, 42) for cy in range(2, 42)]
+        cells = [(cx, cy) for cx in range(0, 44) for cy in range(0, 44)]
         cands = []
         B = 128
         for i in range(0, len(cells), B):
@@ -124,7 +124,7 @@ class HybridAnnotator:
         bins = self.offset_bins or [-0.6, -0.3, 0.0, 0.3, 0.6]
         nb = len(bins)
         cal = Calib.from_quad(np.float32(quad), n=44)
-        cells = [(cx + off, cy + off) for off in phases for cx in range(2, 42) for cy in range(2, 42)]
+        cells = [(cx + off, cy + off) for off in phases for cx in range(0, 44) for cy in range(0, 44)]
         cands = []
         B = 128
         for i in range(0, len(cells), B):
@@ -161,7 +161,7 @@ class HybridAnnotator:
     def _detect_offset(self, img, quad, gate_th, emb_th, phases, caps, th):
         import numpy as np
         cal = Calib.from_quad(np.float32(quad), n=44)
-        cells = [(cx + off, cy + off) for off in phases for cx in range(2, 42) for cy in range(2, 42)]
+        cells = [(cx + off, cy + off) for off in phases for cx in range(0, 44) for cy in range(0, 44)]
         cands = []
         B = 128
         for i in range(0, len(cells), B):
@@ -209,7 +209,7 @@ class HybridAnnotator:
         if getattr(self, "gate_offset", False):
             return self._detect_offset(img, quad, gate_th, emb_th, phases, caps, th)
         cal = Calib.from_quad(np.float32(quad), n=44)
-        cells = [(cx + off, cy + off) for off in phases for cx in range(2, 42) for cy in range(2, 42)]
+        cells = [(cx + off, cy + off) for off in phases for cx in range(0, 44) for cy in range(0, 44)]
         cands = []
         B = 128
         for i in range(0, len(cells), B):

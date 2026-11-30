@@ -23,11 +23,11 @@
 
 | 交付物 | 状态 |
 |---|---|
-| 桌面标注器 **v5.7** | 225 张图库 · 25 张标注 · 38 类模型 · 类型高亮检查 · 本等级选择（TH15/16） |
+| 桌面标注器 **v5.8** | 225 张图库 · 25 张标注 · 38 类模型 · 类型高亮检查 · 本等级选择（TH15/16） |
 | 识别模型 | `models/versions/v50_32labels`（32 基训练 / 40 类；gate 1,262,664 B / emb 1,360,463 B） |
 | 训练数据 | `dataset/labels` 32 份（TH15 ×10 + TH16 ×22，约 2,900 个建筑实例） |
 | 标注导出 | 桌面版自动写入 `E:\ClashLab\exports`（不再占 C 盘） |
-| EXE | **v0.3.9 已发布**：标注器 v5.7（225,604,855 B，锚点修正 + 四角自动纠正 + 漏标候选增强）+ 覆盖层 v1.2（109,353,578 B） |
+| EXE | **v0.3.9 已发布**：标注器 v5.8（225,605,943 B，全图扫描含边缘 + 锚点修正 + 漏标候选）+ 覆盖层 v1.2（109,353,578 B） |
 | 下载 | [Releases v0.3.9](https://github.com/Z1wind/clashlab-overlay/releases/tag/v0.3.9) |
 
 ## 🆕 今日更新（2026-11-29）
@@ -47,6 +47,7 @@
 - **v5.5 漏标候选**：预标注后自动跑一遍低阈值（gate .45/emb .60）补漏，青色虚线圈显示；实测 b130 合并召回 0.737→0.768、b82 0.772→0.783；可点圈单独补或「加入候选」一键全加
 - **v5.6 锚点修正**：模型在「格子中心」触发，此前 app 落盘减 size/2 导致整体偏左上 1-2 格（精确命中仅 8.4%）；改成 floor(center) 后精确命中 40.5%、平均偏移 1.93→0.95 格
 - **v5.7 漏标候选增强**：候选层改 .50/.65 + caps×1.25，漏标补回率 11.5%→19.2%（候选数 22→51，均为可选青色圈）；主检测保持 .60/.75 干净输出
+- **v5.8 边缘扫描修复**：扫描范围 range(2,42) 漏掉第 0/1 与 42/43 格（贴边金矿/采集器聚集区）→ 改为 0..44，边缘覆盖率 50.5%→88.3%、总覆盖 77.5%→86.2%，b03 recall 0.656→0.778
 - **v50 模型（32 基/40 类）**：TH16 P 0.710→0.793、T 0.980→0.992；TH15 P 0.659→0.792、R 0.394→0.620；新增 firespitter / multi-gear-tower 类，caps 按数据重算
 
 ## 🧠 识别模型现状
@@ -81,7 +82,7 @@
 
 | 文件 | 大小 | 说明 |
 |---|---|---|
-| [ClashLabAnnotator_v5.7.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v5.7.exe) | 225,604,855 B | 标注器（锚点修正精确命中 40.5%；四角自动纠正；漏标候选补回率 19.2%） |
+| [ClashLabAnnotator_v5.8.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v5.8.exe) | 225,605,943 B | 标注器（全图扫描：边缘建筑覆盖 50.5%→88.3%；锚点修正；四角自动纠正） |
 | [ClashLabOverlay_v1.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2.exe) | 109,353,578 B | 实时覆盖层（巨箭区域 + 英雄走位 + 启动自动采用标定） |
 | [ClashLabOverlay_v1.2_config.zip](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2_config.zip) | 18,041 B | 覆盖层配置包 |
 
