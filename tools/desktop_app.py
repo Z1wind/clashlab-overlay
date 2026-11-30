@@ -3,7 +3,7 @@
 import json, os, sys
 import webview
 
-APP_TITLE = "ClashLab 阵型标注（桌面版 v5.3 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
+APP_TITLE = "ClashLab 阵型标注（桌面版 v5.4 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
 def _default_export_dir():
     for drive in ("E:\\", "D:\\"):
         if os.path.isdir(drive):
@@ -82,11 +82,12 @@ class Api:
             wn, hn = float(image_size[0]), float(image_size[1])
             quad = [[float(u) * wn, float(v) * hn] for u, v in corners_norm]
             t0 = time.time()
+            # 2026-11-30 调参：双相位扫描 + 降阈值（6 张 TH16 实测 P .809→.789 / R .603→.738 / F1 .691→.763）
             cfg = {
-                "standard": (0.85, 0.85, (0.0,)),
-                "recall": (0.70, 0.70, (0.0,)),
-                "precise": (0.90, 0.90, (0.0, 0.5)),  # 少错：半格合并 + 高阈值（b03: P92.5/R81.3/type98.6）
-            }.get(mode, (0.85, 0.85, (0.0,)))
+                "standard": (0.60, 0.75, (0.0, 0.5)),
+                "recall": (0.50, 0.65, (0.0, 0.5)),
+                "precise": (0.85, 0.90, (0.0, 0.5)),
+            }.get(mode, (0.60, 0.75, (0.0, 0.5)))
             out = get_annotator().detect(img, quad, gate_th=cfg[0], emb_th=cfg[1], phases=cfg[2], th=(int(th) if th else None))
             if existing:
                 ex = [(float(a), float(b)) for a, b in existing]
@@ -179,7 +180,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 def main():
-    html = resource_path("ClashLabAnnotator_Desktop_v53.html")
+    html = resource_path("ClashLabAnnotator_Desktop_v54.html")
     if not os.path.exists(html):
         html = resource_path("ClashLabAnnotator_HTML_v1.1.html")
     api = Api()
@@ -200,6 +201,12 @@ def main():
                     ocv = win.evaluate_js("JSON.stringify(window.__orderCorners([[0.0,0.5],[0.5,0.0],[1.0,0.5],[0.5,1.0]]))")          
                 except Exception as ex:
                     ocv = "ERR:" + str(ex)[:80]
+                pan = None
+                try:
+                    _pr = api.preannotate([[0.106, 0.51], [0.491, -0.104], [0.875, 0.508], [0.489, 1.133]], [1600, 735], "img/b23.jpg", "standard", None, 16)
+                    pan = len((_pr or {}).get("buildings") or []) if _pr.get("ok") else _pr.get("error")
+                except Exception as ex:
+                    pan = "ERR:" + str(ex)[:80]
                 cal = None
                 try:
                     cal = api.export_hud_calib([[0.106, 0.51], [0.491, -0.104], [0.875, 0.508], [0.489, 1.133]], [1600, 736])
@@ -215,8 +222,8 @@ def main():
                 win.evaluate_js("document.getElementById('tip').textContent")
                 r = api.save_json("smoke_test.json", json.dumps({"ok": True, "title": title, "images": imgs}, ensure_ascii=False))
                 with open(os.path.join(os.path.dirname(sys.executable if getattr(sys, "frozen", False) else __file__), "smoke_result.json"), "w", encoding="utf-8") as f:
-                    json.dump({"title": title, "images": imgs, "newtype": newtype, "hl": hl, "caps": caps, "cal": cal, "th": thv, "oc": ocv, "save": r}, f, ensure_ascii=False)
-                print("SMOKE_OK", title, imgs, newtype, hl, caps, cal, thv, ocv, r, flush=True)
+                    json.dump({"title": title, "images": imgs, "newtype": newtype, "hl": hl, "caps": caps, "cal": cal, "th": thv, "oc": ocv, "pre": pan, "save": r}, f, ensure_ascii=False)
+                print("SMOKE_OK", title, imgs, newtype, hl, caps, cal, thv, ocv, pan, r, flush=True)
             finally:
                 win.destroy()
         win.events.loaded += on_loaded
