@@ -3,7 +3,7 @@
 import json, os, sys
 import webview
 
-APP_TITLE = "ClashLab 阵型标注（桌面版 v5.8 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
+APP_TITLE = "ClashLab 阵型标注（桌面版 v5.9 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
 def _default_export_dir():
     for drive in ("E:\\", "D:\\"):
         if os.path.isdir(drive):
@@ -217,7 +217,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 def main():
-    html = resource_path("ClashLabAnnotator_Desktop_v58.html")
+    html = resource_path("ClashLabAnnotator_Desktop_v59.html")
     if not os.path.exists(html):
         html = resource_path("ClashLabAnnotator_HTML_v1.1.html")
     api = Api()
@@ -233,6 +233,16 @@ def main():
                 title = win.evaluate_js("document.title")
                 imgs = win.evaluate_js("(window.IMGIDS||[]).length")
                 newtype = win.evaluate_js("(typeof SNAME!=='undefined' && SNAME['squad-barracks']) ? SNAME['squad-barracks'] : 'missing'")
+                sc = None
+                try:
+                    sc1 = win.evaluate_js('JSON.stringify(window.__shortcutState?window.__shortcutState():{})')
+                    win.evaluate_js('window.__press&&window.__press("f")')
+                    sc2 = win.evaluate_js('JSON.stringify(window.__shortcutState?window.__shortcutState():{})')
+                    win.evaluate_js('window.__press&&window.__press("]")')
+                    sc3 = win.evaluate_js('JSON.stringify(window.__shortcutState?window.__shortcutState():{})')
+                    sc = [sc1, sc2, sc3]
+                except Exception as ex:
+                    sc = 'ERR:' + str(ex)[:80]
                 ocv = None
                 try:
                     ocv = win.evaluate_js("JSON.stringify(window.__orderCorners([[0.0,0.5],[0.5,0.0],[1.0,0.5],[0.5,1.0]]))")          
@@ -265,8 +275,8 @@ def main():
                 win.evaluate_js("document.getElementById('tip').textContent")
                 r = api.save_json("smoke_test.json", json.dumps({"ok": True, "title": title, "images": imgs}, ensure_ascii=False))
                 with open(os.path.join(os.path.dirname(sys.executable if getattr(sys, "frozen", False) else __file__), "smoke_result.json"), "w", encoding="utf-8") as f:
-                    json.dump({"title": title, "images": imgs, "newtype": newtype, "hl": hl, "caps": caps, "cal": cal, "th": thv, "oc": ocv, "pre": pan, "sug": sug, "save": r}, f, ensure_ascii=False)
-                print("SMOKE_OK", title, imgs, newtype, hl, caps, cal, thv, ocv, pan, sug, r, flush=True)
+                    json.dump({"title": title, "images": imgs, "newtype": newtype, "hl": hl, "caps": caps, "cal": cal, "th": thv, "oc": ocv, "pre": pan, "sug": sug, "sc": sc, "save": r}, f, ensure_ascii=False)
+                print("SMOKE_OK", title, imgs, newtype, hl, caps, cal, thv, ocv, pan, sug, sc, r, flush=True)
             finally:
                 win.destroy()
         win.events.loaded += on_loaded
