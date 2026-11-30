@@ -101,6 +101,95 @@ class HybridAnnotator:
             except Exception:
                 self.caps_table = {}
         self.caps16 = self.caps_table.get(16)
+        self.gate_offset = bool(meta.get("gate_offset")) if isinstance(meta, dict) else False
+        self.gate_bin = bool(meta.get("gate_bin")) if isinstance(meta, dict) else False
+        self.offset_bins = list((meta or {}).get("offset_bins") or []) if isinstance(meta, dict) else []
+
+    def _run_gate_off(self, crops):
+        import numpy as np
+        x = np.stack(crops)[:, :, :, ::-1].astype(np.float32) / 255.0
+        x = np.transpose(x, (0, 3, 1, 2))
+        g = self.gate.run(None, {self.gate.get_inputs()[0].name: x})[0]
+        p = 1.0 / (1.0 + np.exp(-g[:, 0]))
+        return p, g[:, 1], g[:, 2]
+
+    def _run_emb(self, crops):
+        import numpy as np
+        x = np.stack(crops)[:, :, :, ::-1].astype(np.float32) / 255.0
+        x = np.transpose(x, (0, 3, 1, 2))
+        return self.emb.run(None, {self.emb.get_inputs()[0].name: x})[0]
+
+    def _detect_bin(self, img, quad, gate_th, emb_th, phases, caps, th):
+        import numpy as np
+        bins = self.offset_bins or [-0.6, -0.3, 0.0, 0.3, 0.6]
+        nb = len(bins)
+        cal = Calib.from_quad(np.float32(quad), n=44)
+        cells = [(cx + off, cy + off) for off in phases for cx in range(2, 42) for cy in range(2, 42)]
+        cands = []
+        B = 128
+        for i in range(0, len(cells), B):
+            cs = cells[i:i + B]
+            crops = [_crop(img, cal, cx, cy, self.size) for (cx, cy) in cs]
+            x = np.stack(crops)[:, :, :, ::-1].astype(np.float32) / 255.0
+            x = np.transpose(x, (0, 3, 1, 2))
+            g = self.gate.run(None, {self.gate.get_inputs()[0].name: x})[0]
+            p = 1.0 / (1.0 + np.exp(-g[:, 0]))
+            idx = g[:, 1:].reshape(-1, nb, nb).argmax(axis=(1, 2))
+            for k, (cx, cy) in enumerate(cs):
+                if float(p[k]) < gate_th:
+                    continue
+                bx = int(idx[k]) // nb
+                by = int(idx[k]) % nb
+                cands.append((float(p[k]), cx + .5 + bins[bx], cy + .5 + bins[by]))
+        if not cands:
+            return []
+        crops = [_crop(img, cal, c[1] - .5, c[2] - .5, self.size) for c in cands]
+        embs = self._run_emb(crops)
+        sim = embs @ self.P.T
+        bmap = np.flatnonzero(self.building_mask)
+        cands2 = []
+        for k, (pr, cx, cy) in enumerate(cands):
+            row = sim[k]
+            idx = int(bmap[int(row[self.building_mask].argmax())]) if self.building_mask.any() else 0
+            bs = float(row[idx])
+            bgmax = float(row[~self.building_mask].max()) if (~self.building_mask).any() else -1.0
+            if bs < emb_th or bs <= bgmax:
+                continue
+            cands2.append((bs, int(self.PC[idx]), cx, cy))
+        return self._greedy(cands2, self._cap_map(caps, th))
+
+    def _detect_offset(self, img, quad, gate_th, emb_th, phases, caps, th):
+        import numpy as np
+        cal = Calib.from_quad(np.float32(quad), n=44)
+        cells = [(cx + off, cy + off) for off in phases for cx in range(2, 42) for cy in range(2, 42)]
+        cands = []
+        B = 128
+        for i in range(0, len(cells), B):
+            cs = cells[i:i + B]
+            crops = [_crop(img, cal, cx, cy, self.size) for (cx, cy) in cs]
+            p, dx, dy = self._run_gate_off(crops)
+            for k, (cx, cy) in enumerate(cs):
+                if float(p[k]) < gate_th:
+                    continue
+                ox = float(np.clip(dx[k], -1.2, 1.2))
+                oy = float(np.clip(dy[k], -1.2, 1.2))
+                cands.append((float(p[k]), cx + .5 + ox, cy + .5 + oy))
+        if not cands:
+            return []
+        crops = [_crop(img, cal, c[1] - .5, c[2] - .5, self.size) for c in cands]
+        embs = self._run_emb(crops)
+        sim = embs @ self.P.T
+        bmap = np.flatnonzero(self.building_mask)
+        cands2 = []
+        for k, (pr, cx, cy) in enumerate(cands):
+            row = sim[k]
+            idx = int(bmap[int(row[self.building_mask].argmax())]) if self.building_mask.any() else 0
+            bs = float(row[idx])
+            bgmax = float(row[~self.building_mask].max()) if (~self.building_mask).any() else -1.0
+            if bs < emb_th or bs <= bgmax:
+                continue
+            cands2.append((bs, int(self.PC[idx]), cx, cy))
+        return self._greedy(cands2, self._cap_map(caps, th))
 
     def _run(self, crops):
         import numpy as np
@@ -115,6 +204,10 @@ class HybridAnnotator:
         import numpy as np
         gate_th = self.gate_th if gate_th is None else gate_th
         emb_th = self.emb_th if emb_th is None else emb_th
+        if getattr(self, "gate_bin", False):
+            return self._detect_bin(img, quad, gate_th, emb_th, phases, caps, th)
+        if getattr(self, "gate_offset", False):
+            return self._detect_offset(img, quad, gate_th, emb_th, phases, caps, th)
         cal = Calib.from_quad(np.float32(quad), n=44)
         cells = [(cx + off, cy + off) for off in phases for cx in range(2, 42) for cy in range(2, 42)]
         cands = []
@@ -136,12 +229,17 @@ class HybridAnnotator:
                 if bs < emb_th or bs <= bgmax:
                     continue
                 cands.append((bs, int(self.PC[idx]), cx + .5, cy + .5))
+        cap_map = self._cap_map(caps, th)
+        return self._greedy(cands, cap_map)
+
+    def _cap_map(self, caps, th):
         if caps is False:
-            cap_map = None
-        elif isinstance(caps, dict):
-            cap_map = caps
-        else:
-            cap_map = self.caps_table.get(int(th if th is not None else self.th))
+            return None
+        if isinstance(caps, dict):
+            return caps
+        return self.caps_table.get(int(th if th is not None else self.th))
+
+    def _greedy(self, cands, cap_map):
         type_counts = {}
         cands.sort(reverse=True)
         kept = []

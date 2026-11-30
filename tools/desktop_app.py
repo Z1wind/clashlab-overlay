@@ -3,7 +3,7 @@
 import json, os, sys
 import webview
 
-APP_TITLE = "ClashLab 阵型标注（桌面版 v5.6 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
+APP_TITLE = "ClashLab 阵型标注（桌面版 v5.7 · 待标注图库 + 25 张标注 + 高亮检查 + 分等级上限）"
 def _default_export_dir():
     for drive in ("E:\\", "D:\\"):
         if os.path.isdir(drive):
@@ -120,8 +120,15 @@ class Api:
             quad = [[float(u) * wn, float(v) * hn] for u, v in corners_norm]
             t0 = time.time()
             from clashlab.anchors import cell_center_to_tile
-            out = get_annotator().detect(img, quad, gate_th=0.45, emb_th=0.60,
-                                        phases=(0.0, 0.5), th=(int(th) if th else None))
+            _th = int(th) if th else None
+            _caps = None
+            try:
+                _ct = get_annotator().caps_table.get(_th) or {}
+                _caps = {k: max(1, int(round(v * 1.25))) for k, v in _ct.items()}
+            except Exception:
+                _caps = None
+            out = get_annotator().detect(img, quad, gate_th=0.50, emb_th=0.65,
+                                        phases=(0.0, 0.5), caps=_caps, th=_th)
             ex = [(float(a), float(b)) for a, b in (existing or [])]
             cand = []
             for o in out:
@@ -210,7 +217,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 def main():
-    html = resource_path("ClashLabAnnotator_Desktop_v56.html")
+    html = resource_path("ClashLabAnnotator_Desktop_v57.html")
     if not os.path.exists(html):
         html = resource_path("ClashLabAnnotator_HTML_v1.1.html")
     api = Api()
