@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-30T21:37:39",
+ "updated_at": "2026-11-30T22:01:10",
  "source": "dataset/labels 全量重建（37 份；TH15=10, TH16=27）",
  "labels": [
   {
@@ -124,43 +124,43 @@
   },
   {
    "file": "dataset/labels/b132.json",
-   "image": "img/w124.jpg",
+   "image": "img/w099.jpg",
    "buildings": 88,
    "types": 34,
-   "bytes": 5732,
-   "md5": "620d87afe2ea9925830f8e1a258be156"
+   "bytes": 6377,
+   "md5": "edd5996ca59a8aa69013036445d72109"
   },
   {
    "file": "dataset/labels/b133.json",
-   "image": "img/w125.jpg",
+   "image": "img/w100.jpg",
    "buildings": 82,
    "types": 31,
-   "bytes": 5364,
-   "md5": "ed6f103e7c9f919becb3bf921fc9d1d8"
+   "bytes": 5967,
+   "md5": "f6a67e649abc9c83e7e85dbe7685c576"
   },
   {
    "file": "dataset/labels/b134.json",
-   "image": "img/w126.jpg",
+   "image": "img/w101.jpg",
    "buildings": 90,
    "types": 37,
-   "bytes": 5846,
-   "md5": "a6ee385a843590b22bc3e8fdcd49d74b"
+   "bytes": 6505,
+   "md5": "9c01b170821a9e4a9daa82aa4c74578c"
   },
   {
    "file": "dataset/labels/b135.json",
-   "image": "img/w127.jpg",
+   "image": "img/w102.jpg",
    "buildings": 91,
    "types": 35,
-   "bytes": 5915,
-   "md5": "69bc7f750aaf13f6d1e92a2c7b7412ee"
+   "bytes": 6581,
+   "md5": "15f5b0cf9d5ee767b1135769af764901"
   },
   {
    "file": "dataset/labels/b136.json",
-   "image": "img/w128.jpg",
+   "image": "img/w103.jpg",
    "buildings": 90,
    "types": 36,
-   "bytes": 5830,
-   "md5": "28acead5c72883da5b70bc4dc9e4b100"
+   "bytes": 6489,
+   "md5": "b3b2eb74121fd9e88b584a8e325387f0"
   },
   {
    "file": "dataset/labels/b14.json",
