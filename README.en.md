@@ -8,6 +8,7 @@ English · 简体中文（部落冲突战术可视化） · 繁體中文（部�
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3da639.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.13-3776ab.svg)](requirements.txt)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4.svg)]()
 
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · English
 
@@ -55,6 +56,13 @@ Usage and model metrics: [annotator/README.md](annotator/README.md).
 - Layout reference: [coclayout.com](https://coclayout.com/zh-CN)
 - Scoring metrics ported from [clash-blueprint-engine](https://github.com/koniz-dev/clash-blueprint-engine) (MIT)
 - Building assets / official Chinese strings: [ClashKingAssets](https://github.com/ClashKingInc/ClashKingAssets)
+
+## Known limitations
+
+- Wall extraction is not implemented — compartment / wall-efficiency scores are N/A;
+- Hero pathing and tactical templates are heuristics, not win-rate guarantees;
+- Tested on Windows only (LDPlayer 1280×720); scrcpy / ADB are fallbacks;
+- Recognition accuracy is capped by the amount of labels; TH13/14/17/18 have no model yet.
 
 ## License
 

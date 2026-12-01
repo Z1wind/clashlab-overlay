@@ -4,7 +4,7 @@
 
 繁體中文 · 简体中文（部落冲突战术可视化） · English（Clash of Clans tactical visualization） · HUD 覆蓋層 · 陣型辨識 · 防守評分
 
-**行程外 · 零注入 · 只看畫面** —— 偵察截圖 → 標定 → 識別 → 防守評分 → 戰術圖 → 即時 HUD。
+**進程外 · 零注入 · 只看畫面** —— 偵察截圖 → 標定 → 識別 → 防守評分 → 戰術圖 → 即時 HUD。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3da639.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.13-3776ab.svg)](requirements.txt)
@@ -15,7 +15,7 @@
 </div>
 
 > **非官方工具**：與 Supercell 無關聯，可能違反遊戲 ToS，請自行評估風險，勿用於競技賽事。
-> 無遙測、無伺服器、無帳號、不讀遊戲記憶體、不注入行程。MIT 授權。
+> 無遙測、無伺服器、無帳號、不讀遊戲記憶體、不注入進程。MIT 授權。
 
 ![PANEL 面板](docs/screenshots/panel.png)
 
@@ -57,7 +57,7 @@
 
 ## 配套：陣型標註器
 
-給識別模型打標用的工具（225 圖庫 · 四角標定 · 自動預標註 · 快捷鍵 · 匯出 JSON）。
+給識別模型打標用的工具（200 圖庫 · 四角標定 · 自動預標註 · 快捷鍵 · 匯出 JSON）。
 用法、快捷鍵、模型指標見 [annotator/README.md](annotator/README.md)。
 
 ## 識別模型（服務於戰術分析）
@@ -65,7 +65,7 @@
 37 個基地 / 40 類；類型準確率 99.0%，精確落格 63.2%，建築覆蓋 85.1%（訓練集內口徑）。
 重訓方法見 [docs/RETRAIN.md](docs/RETRAIN.md)。
 
-## 倉庫結構
+## 儲存庫結構
 
     clashlab/          戰術分析、覆蓋層、識別核心
     tools/             工具腳本
