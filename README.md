@@ -1,8 +1,8 @@
 <div align="center">
 
-# ClashLab · 部落冲突阵型标注与识别
+# ClashLab · 部落冲突战术可视化
 
-**进程外 · 零注入 · 只看画面** —— 截图 → 四角标定 → 自动标注 → 阵型评估 → 战术建议。
+**进程外 · 零注入 · 只看画面** —— 侦察截图 → 标定 → 识别 → 防守评分 → 战术图 → 实时 HUD。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3da639.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.13-3776ab.svg)](requirements.txt)
@@ -15,90 +15,74 @@
 
 ![PANEL 面板](docs/screenshots/panel.png)
 
+## 它做什么
+
+| 能力 | 说明 |
+|---|---|
+| 🖥 **实时 HUD 覆盖层** | 游戏窗口上面叠加走位线、巨箭区域、目标标记；鼠标穿透，不挡操作 |
+| 🎯 **地图标定** | 44×44 DLT 单应，窗口变化自动重标定 |
+| 📊 **布局防守评分** | 7 项指标加权 → 0–100 + S/A/B/C/D/F，弱点带方位 |
+| 🧠 **弱点 → 战术** | 大本营偏心 / 对空 / 对地覆盖 → 自动生成进攻简报 |
+| 🏹 **女王穿云箭区域候选** | 撒兵环 + 箭线 + 被穿防空聚类成 2–4 个候选区域 |
+| 🧭 **英雄走位推荐** | 巨箭后走位 + 承伤估算 + 技能时机 |
+| 🗺 **2D 推演** | 候选落点与预估摧毁率 |
+| ⚡ **抓帧通道** | Win32 PrintWindow / scrcpy / ADB 自动选择 |
+
 ## 下载（v0.3.9）
 
 | 文件 | 大小 | 说明 |
 |---|---|---|
-| [ClashLabAnnotator_v6.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v6.2.exe) | 217,640,104 B | 阵型标注器（免安装，双击即用） |
-| [ClashLabOverlay_v1.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2.exe) | 109,353,578 B | 实时覆盖层（HUD / 面板 / 战术图） |
+| [ClashLabOverlay_v1.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2.exe) | 109,353,578 B | **战术可视化覆盖层（主体）** |
 | [ClashLabOverlay_v1.2_config.zip](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2_config.zip) | 18,041 B | 覆盖层配置包 |
+| [ClashLabAnnotator_v6.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v6.2.exe) | 217,640,104 B | 配套标注器（为识别打标，可选） |
 
-## 标注器：三步出标注
-
-1. **点四个角**：依次点上（菱形顶点）→ 右 → 下 → 左；顺序随意，第 4 点落下自动重排。黄点可拖动微调。
-2. **自动预标注**：模型按 44×44 网格识别建筑，一次铺满整张图（含最外圈金矿/采集器）。
-3. **核对**：右键删误报、点空白补漏标；青色虚线圈是「疑似漏标」候选，点圈即可加入。
-
-**快捷键**
-
-| 键 | 作用 | 键 | 作用 |
-|---|---|---|---|
-| 空格 | 自动预标注 | 1~9 | 选当前分类第 1~9 个建筑 |
-| J | 补充预标注 | Tab | 展开/收起建筑面板 |
-| N / P | 下一张 / 上一张 | [ ] | 上一/下一分类 |
-| Shift+1~4 | 直接切分类 | F | 建筑名称开关 |
-| H | 类型高亮面板 | G | 导出 HUD 标定 |
-| E / Shift+E | 导出本张 / 全部 | C | 清空（两次确认） |
-| Ctrl+Z / Ctrl+Y | 撤销 / 重做 | Delete | 删除悬停建筑 |
-| + / - / 0 | 缩放 / 适应 | ? | 帮助 |
-
-导出为 JSON（四角 + 建筑类型 + 格子坐标），自动写入 E:\ClashLab\exports。
-
-## 覆盖层
-
-    python run_overlay.py --show --mode HUD --always-on-top --run-seconds 8
-
-- 在标注器里点「导出 HUD 标定」，覆盖层启动自动采用（见 [docs/CALIB_FLOW.md](docs/CALIB_FLOW.md)）；
-- 功能：地图标定、布局防守评分（0–100 + 等级）、弱点→战术、女王穿云箭区域候选、英雄走位、实时 HUD；
-- 抓帧通道：Win32 PrintWindow / scrcpy / ADB 自动选择。
-
-## 识别模型现状
-
-混合模型：门控（有没有建筑）+ ArcFace 最近原型（是什么建筑），96px 作物 / 44×44 网格。
-
-| 指标 | 数值 | 说明 |
-|---|---|---|
-| 训练数据 | 37 个基地 / 2,876 个建筑实例 | TH15 ×10 + TH16 ×27 |
-| 建筑类别 | 40 类 | 含 2026 新建筑（多人箭塔 / 反击之塔 / 烟花钱花塔…） |
-| 类型准确率 | **99.0%** | 已匹配预测中，类型判定正确 |
-| 精确落格 | **63.2%** | 预测标签落在人工标注那一格（v6.1 居中修正后） |
-| 近差（±1 格） | 785 / 3,387 | 同比减半 |
-| 建筑覆盖 | **85.1%** | 人工标注建筑被检出的比例 |
-
-评估为「训练集内」口径，未参与训练的新图会低一些。重训方法见 [docs/RETRAIN.md](docs/RETRAIN.md)。
-
-## 仓库结构
-
-    clashlab/          识别、评估、战术、覆盖层核心库
-    tools/             训练 / 评估 / 标注器 / 打包脚本
-    models/            当前模型（hybrid_*）+ 历史快照（versions/）
-    dataset/labels/    人工标注（JSON + manifest）
-    docs/              设计文档、标定流程、重训说明
-    tests/             单元测试（unittest）
-
-## 开发
+## 快速开始
 
     git clone https://github.com/Z1wind/clashlab-overlay.git
     cd clashlab-overlay
     python -m pip install -r requirements.txt
-    python -m unittest discover -s tests          # 单元测试
-    python tools/desktop_app.py                   # 源码运行标注器
 
-打包 EXE 见 [PACKAGING.md](PACKAGING.md)。
+    # 覆盖层（8 秒自退，便于先验证绘制链路）
+    python run_overlay.py --show --mode HUD --always-on-top --run-seconds 8
+
+    # 单元测试
+    python -m unittest discover -s tests
+
+**标定流程**：用配套标注器在侦察图上点四角 → 点「导出 HUD 标定」→ 覆盖层启动时自动采用。
+详见 [docs/CALIB_FLOW.md](docs/CALIB_FLOW.md)。
+
+## 配套：阵型标注器
+
+给识别模型打标用的工具（225 图库 · 四角标定 · 自动预标注 · 快捷键 · 导出 JSON）。
+用法、快捷键、模型指标见 [docs/ANNOTATOR.md](docs/ANNOTATOR.md)。
+
+## 识别模型（服务于战术分析）
+
+37 个基地 / 40 类；类型准确率 99.0%，精确落格 63.2%，建筑覆盖 85.1%（训练集内口径）。
+重训方法见 [docs/RETRAIN.md](docs/RETRAIN.md)。
+
+## 仓库结构
+
+    clashlab/          战术分析、覆盖层、识别核心
+    tools/             标注器 / 训练 / 评估 / 打包脚本
+    models/            识别模型（hybrid_*）+ 历史快照
+    dataset/labels/    人工标注数据
+    docs/              标定流程、重训、标注器说明
+    tests/             单元测试
 
 ## 数据源与致谢
 
 - 阵型布局参考：[coclayout.com](https://coclayout.com/zh-CN)
 - 评分指标移植自 [clash-blueprint-engine](https://github.com/koniz-dev/clash-blueprint-engine)（MIT）
 - 布局校验参考 [clash-of-clans-base-validator](https://github.com/Peter537/clash-of-clans-base-validator)（MIT）
-- 建筑素材 / 官方中文文本：[ClashKingAssets](https://github.com/ClashKingInc/ClashKingAssets)（遵循 Supercell Fan Content Policy）
+- 建筑素材 / 官方中文文本：[ClashKingAssets](https://github.com/ClashKingInc/ClashKingAssets)
 
 ## 已知限制
 
-- 落格精度 63.2%，约三成标签差 1 格，需要手动拖拽微调；
-- 新图/新等级泛化有限（训练集仅 TH15/TH16）；
 - 墙线自动提取未做，隔间/墙体两项评分暂 N/A；
-- 仅 Windows 实测（雷电 1280×720 / 浏览器截图）；scrcpy、ADB 通道为兜底。
+- 英雄走位、公爵战术为启发式推荐，不保证胜率；
+- 仅 Windows 实测（雷电 1280×720）；scrcpy / ADB 为兜底通道；
+- 识别精度受标注量限制，新等级（TH13/14/17/18）暂无对应模型。
 
 ## 免责声明
 
