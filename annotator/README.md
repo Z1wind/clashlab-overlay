@@ -1,7 +1,7 @@
 # 阵型标注器（配套工具）
 
 ClashLab 的战术可视化需要「建筑位置」数据；这个标注器就是给识别模型打标用的。
-主体产品是覆盖层，见仓库根 [README](../README.md)。
+主体产品是覆盖层，见仓库根 README：[简体中文](../README.md) · [繁體中文](../README.zh-TW.md) · [English](../README.en.md)。
 
 ## 三步出标注
 

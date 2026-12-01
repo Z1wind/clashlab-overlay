@@ -2,12 +2,14 @@
 
 # ClashLab · Clash of Clans tactical visualization
 
+English · 简体中文（部落冲突战术可视化） · 繁體中文（部落衝突戰術視覺化） · HUD overlay · base recognition · defense scoring
+
 **Out-of-process · zero injection · screen-only** — recon screenshot → calibration → recognition → defense scoring → tactical marks → real-time HUD.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3da639.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.13-3776ab.svg)](requirements.txt)
 
-[中文](README.md) · English
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · English
 
 </div>
 

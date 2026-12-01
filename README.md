@@ -1,12 +1,16 @@
 <div align="center">
 
-# ClashLab · 部落冲突战术可视化
+# ClashLab · 部落冲突战术可视化（COC Tactical Visualization）
+
+简体中文 · 繁體中文（部落衝突戰術視覺化） · Clash of Clans tactical visualization / HUD overlay · 阵型识别 · 防守评分
 
 **进程外 · 零注入 · 只看画面** —— 侦察截图 → 标定 → 识别 → 防守评分 → 战术图 → 实时 HUD。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3da639.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.13-3776ab.svg)](requirements.txt)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4.svg)]()
+
+简体中文 · [繁體中文](README.zh-TW.md) · [English](README.en.md)
 
 </div>
 
