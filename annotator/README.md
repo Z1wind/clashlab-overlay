@@ -1,7 +1,7 @@
 # 阵型标注器（配套工具）
 
 ClashLab 的战术可视化需要「建筑位置」数据；这个标注器就是给识别模型打标用的。
-主体产品是覆盖层，见 [README](../README.md)。
+主体产品是覆盖层，见仓库根 [README](../README.md)。
 
 ## 三步出标注
 
@@ -36,8 +36,18 @@ ClashLab 的战术可视化需要「建筑位置」数据；这个标注器就�
 | 精确落格 | 63.2% |
 | 建筑覆盖 | 85.1% |
 
-评估为训练集内口径，新图会低一些。重训见 [RETRAIN.md](RETRAIN.md)。
+评估为训练集内口径，新图会低一些。重训见 [../docs/RETRAIN.md](../docs/RETRAIN.md)。
 
 ## 与覆盖层的关系
 
-标注器点四角后点「导出 HUD 标定」→ 覆盖层启动时自动采用该标定（见 [CALIB_FLOW.md](CALIB_FLOW.md)）。
+标注器点四角后点「导出 HUD 标定」→ 覆盖层启动时自动采用该标定（见 [../docs/CALIB_FLOW.md](../docs/CALIB_FLOW.md)）。
+
+## 源码运行 / 打包
+
+    # 源码运行（仓库根目录执行）
+    python annotator/desktop_app.py
+
+    # 打包 EXE（需要 dist/ClashLabAnnotator_Desktop_<ver>.html 已生成）
+    powershell -ExecutionPolicy Bypass -File annotator/build.ps1
+
+图库内联脚本：`annotator/gallery_build.py`（把 IMGIDS 顺序的图片内联进 html，保证显示图 = 识别图）。

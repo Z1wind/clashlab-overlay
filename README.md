@@ -34,7 +34,7 @@
 |---|---|---|
 | [ClashLabOverlay_v1.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2.exe) | 109,353,578 B | **战术可视化覆盖层（主体）** |
 | [ClashLabOverlay_v1.2_config.zip](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2_config.zip) | 18,041 B | 覆盖层配置包 |
-| [ClashLabAnnotator_v6.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v6.2.exe) | 217,640,104 B | 配套标注器（为识别打标，可选） |
+| [ClashLabAnnotator_v6.3.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v6.3.exe) | 217,640,646 B | 配套标注器（为识别打标，可选） |
 
 ## 快速开始
 
@@ -54,7 +54,7 @@
 ## 配套：阵型标注器
 
 给识别模型打标用的工具（225 图库 · 四角标定 · 自动预标注 · 快捷键 · 导出 JSON）。
-用法、快捷键、模型指标见 [docs/ANNOTATOR.md](docs/ANNOTATOR.md)。
+用法、快捷键、模型指标见 [annotator/README.md](annotator/README.md)。
 
 ## 识别模型（服务于战术分析）
 
@@ -67,7 +67,8 @@
     tools/             标注器 / 训练 / 评估 / 打包脚本
     models/            识别模型（hybrid_*）+ 历史快照
     dataset/labels/    人工标注数据
-    docs/              标定流程、重训、标注器说明
+    annotator/         配套：阵型标注器（桌面 EXE / 训练 / 图库构建）
+    docs/              标定流程、重训
     tests/             单元测试
 
 ## 数据源与致谢

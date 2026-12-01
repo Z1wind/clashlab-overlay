@@ -31,7 +31,7 @@
 |---|---|---|
 | [ClashLabOverlay_v1.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2.exe) | 109,353,578 B | **Tactical overlay (main)** |
 | [ClashLabOverlay_v1.2_config.zip](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabOverlay_v1.2_config.zip) | 18,041 B | Config pack |
-| [ClashLabAnnotator_v6.2.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v6.2.exe) | 217,640,104 B | Companion annotator (optional) |
+| [ClashLabAnnotator_v6.3.exe](https://github.com/Z1wind/clashlab-overlay/releases/download/v0.3.9/ClashLabAnnotator_v6.3.exe) | 217,640,646 B | Companion annotator (optional) |
 
 ## Quick start
 
@@ -46,7 +46,7 @@ Calibration: annotate a recon screenshot with the companion annotator → "Expor
 ## Companion: base annotator
 
 Labels buildings for the recognition model (gallery · 4-corner calibration · auto-labeling · export JSON).
-Usage and model metrics: [docs/ANNOTATOR.md](docs/ANNOTATOR.md).
+Usage and model metrics: [annotator/README.md](annotator/README.md).
 
 ## Credits
 

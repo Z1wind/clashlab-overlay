@@ -2,7 +2,7 @@
 """重训门控：加入「偏心 ±0.5/±1/±1.5 格」硬负例，学会「必须居中」。"""
 import json, os, random, re, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-BASE = r'C:\Users\Admin（无密码）\Doubao\chats\2026-11-23\new-chat'
+BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, BASE)
 import cv2, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from clashlab.geo import Calib

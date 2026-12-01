@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import json, os, sys, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 S = 96
 class Net(nn.Module):
     def __init__(self, n):
