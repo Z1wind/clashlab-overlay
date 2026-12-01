@@ -2,7 +2,7 @@
 """全量混合模型训练（复用 train_hybrid_cv 的已验证训练流程），保存 pt/npz/meta。"""
 import json, os, random, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
 import cv2, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from clashlab.geo import Calib

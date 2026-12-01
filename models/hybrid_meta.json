@@ -46,5 +46,6 @@
  "gate_th": 0.85,
  "emb_th": 0.85,
  "refine_peaks": true,
- "gate_version": "hard-neighborhood"
+ "gate_version": "hard-neighborhood-42b",
+ "caps_path": "models/hybrid_caps.json"
 }

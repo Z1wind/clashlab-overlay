@@ -1,0 +1,768 @@
+{
+ "version": 2,
+ "image": "img/b36.jpg",
+ "image_size": [
+  1600,
+  736
+ ],
+ "grid": 44,
+ "corners_norm": [
+  [
+   0.4961990324809952,
+   -0.10225563909774436
+  ],
+  [
+   0.8700760193503801,
+   0.4992481203007519
+  ],
+  [
+   0.4934346924671735,
+   1.1142857142857143
+  ],
+  [
+   0.1243953006219765,
+   0.5022556390977444
+  ]
+ ],
+ "corners": [
+  [
+   793.9184519695923,
+   -75.26015037593986
+  ],
+  [
+   1392.1216309606082,
+   367.44661654135336
+  ],
+  [
+   789.4955079474776,
+   820.1142857142858
+  ],
+  [
+   199.0324809951624,
+   369.6601503759399
+  ]
+ ],
+ "buildings": [
+  {
+   "type": "town-hall",
+   "name": "大本营",
+   "tile": [
+    16,
+    16
+   ]
+  },
+  {
+   "type": "hero-hall",
+   "name": "英雄殿堂",
+   "tile": [
+    34,
+    5
+   ]
+  },
+  {
+   "type": "gold-storage",
+   "name": "储金罐",
+   "tile": [
+    24,
+    15
+   ]
+  },
+  {
+   "type": "elixir-storage",
+   "name": "圣水瓶",
+   "tile": [
+    15,
+    24
+   ]
+  },
+  {
+   "type": "elixir-storage",
+   "name": "圣水瓶",
+   "tile": [
+    32,
+    15
+   ]
+  },
+  {
+   "type": "archer-tower",
+   "name": "箭塔",
+   "tile": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "elixir-storage",
+   "name": "圣水瓶",
+   "tile": [
+    12,
+    7
+   ]
+  },
+  {
+   "type": "wizard-tower",
+   "name": "法师塔",
+   "tile": [
+    29,
+    6
+   ]
+  },
+  {
+   "type": "inferno-tower",
+   "name": "地狱之塔",
+   "tile": [
+    18,
+    20
+   ]
+  },
+  {
+   "type": "inferno-tower",
+   "name": "地狱之塔",
+   "tile": [
+    17,
+    12
+   ]
+  },
+  {
+   "type": "hidden-tesla",
+   "name": "特斯拉电磁塔",
+   "tile": [
+    12,
+    14
+   ]
+  },
+  {
+   "type": "wizard-tower",
+   "name": "法师塔",
+   "tile": [
+    15,
+    35
+   ]
+  },
+  {
+   "type": "eagle-artillery",
+   "name": "天鹰火炮",
+   "tile": [
+    27,
+    27
+   ]
+  },
+  {
+   "type": "archer-tower",
+   "name": "箭塔",
+   "tile": [
+    37,
+    37
+   ]
+  },
+  {
+   "type": "wizard-tower",
+   "name": "法师塔",
+   "tile": [
+    35,
+    15
+   ]
+  },
+  {
+   "type": "hidden-tesla",
+   "name": "特斯拉电磁塔",
+   "tile": [
+    14,
+    20
+   ]
+  },
+  {
+   "type": "builder-hut",
+   "name": "建筑工人小屋",
+   "tile": [
+    6,
+    25
+   ]
+  },
+  {
+   "type": "elixir-storage",
+   "name": "圣水瓶",
+   "tile": [
+    12,
+    29
+   ]
+  },
+  {
+   "type": "archer-tower",
+   "name": "箭塔",
+   "tile": [
+    15,
+    40
+   ]
+  },
+  {
+   "type": "gold-storage",
+   "name": "储金罐",
+   "tile": [
+    15,
+    32
+   ]
+  },
+  {
+   "type": "inferno-tower",
+   "name": "地狱之塔",
+   "tile": [
+    12,
+    17
+   ]
+  },
+  {
+   "type": "elixir-collector",
+   "name": "圣水收集器",
+   "tile": [
+    30,
+    42
+   ]
+  },
+  {
+   "type": "air-sweeper",
+   "name": "空气炮",
+   "tile": [
+    23,
+    18
+   ]
+  },
+  {
+   "type": "scattershot",
+   "name": "投石炮",
+   "tile": [
+    7,
+    18
+   ]
+  },
+  {
+   "type": "wizard-tower",
+   "name": "法师塔",
+   "tile": [
+    6,
+    29
+   ]
+  },
+  {
+   "type": "hidden-tesla",
+   "name": "特斯拉电磁塔",
+   "tile": [
+    20,
+    14
+   ]
+  },
+  {
+   "type": "archer-tower",
+   "name": "箭塔",
+   "tile": [
+    8,
+    5
+   ]
+  },
+  {
+   "type": "builder-hut",
+   "name": "建筑工人小屋",
+   "tile": [
+    25,
+    6
+   ]
+  },
+  {
+   "type": "scattershot",
+   "name": "投石炮",
+   "tile": [
+    18,
+    7
+   ]
+  },
+  {
+   "type": "builder-hut",
+   "name": "建筑工人小屋",
+   "tile": [
+    21,
+    9
+   ]
+  },
+  {
+   "type": "wizard-tower",
+   "name": "法师塔",
+   "tile": [
+    41,
+    15
+   ]
+  },
+  {
+   "type": "army-camp",
+   "name": "兵营",
+   "tile": [
+    26,
+    42
+   ]
+  },
+  {
+   "type": "air-sweeper",
+   "name": "空气炮",
+   "tile": [
+    18,
+    23
+   ]
+  },
+  {
+   "type": "gold-storage",
+   "name": "储金罐",
+   "tile": [
+    7,
+    12
+   ]
+  },
+  {
+   "type": "elixir-collector",
+   "name": "圣水收集器",
+   "tile": [
+    2,
+    17
+   ]
+  },
+  {
+   "type": "gold-storage",
+   "name": "储金罐",
+   "tile": [
+    29,
+    12
+   ]
+  },
+  {
+   "type": "army-camp",
+   "name": "兵营",
+   "tile": [
+    42,
+    22
+   ]
+  },
+  {
+   "type": "dark-elixir-drill",
+   "name": "暗黑重油钻井",
+   "tile": [
+    7,
+    2
+   ]
+  },
+  {
+   "type": "army-camp",
+   "name": "兵营",
+   "tile": [
+    42,
+    26
+   ]
+  },
+  {
+   "type": "dark-barracks",
+   "name": "暗黑训练营",
+   "tile": [
+    42,
+    34
+   ]
+  },
+  {
+   "type": "hidden-tesla",
+   "name": "特斯拉电磁塔",
+   "tile": [
+    25,
+    23
+   ]
+  },
+  {
+   "type": "spell-tower",
+   "name": "法术塔",
+   "tile": [
+    20,
+    18
+   ]
+  },
+  {
+   "type": "x-bow",
+   "name": "十字连弩",
+   "tile": [
+    12,
+    24
+   ]
+  },
+  {
+   "type": "elixir-collector",
+   "name": "圣水收集器",
+   "tile": [
+    31,
+    1
+   ]
+  },
+  {
+   "type": "army-camp",
+   "name": "兵营",
+   "tile": [
+    22,
+    42
+   ]
+  },
+  {
+   "type": "elixir-collector",
+   "name": "圣水收集器",
+   "tile": [
+    2,
+    27
+   ]
+  },
+  {
+   "type": "elixir-collector",
+   "name": "圣水收集器",
+   "tile": [
+    21,
+    1
+   ]
+  },
+  {
+   "type": "monolith",
+   "name": "擎天巨柱",
+   "tile": [
+    12,
+    12
+   ]
+  },
+  {
+   "type": "elixir-collector",
+   "name": "圣水收集器",
+   "tile": [
+    12,
+    37
+   ]
+  },
+  {
+   "type": "x-bow",
+   "name": "十字连弩",
+   "tile": [
+    21,
+    35
+   ]
+  },
+  {
+   "type": "x-bow",
+   "name": "十字连弩",
+   "tile": [
+    24,
+    12
+   ]
+  },
+  {
+   "type": "multi-archer-tower",
+   "name": "多人箭塔",
+   "tile": [
+    19,
+    31
+   ]
+  },
+  {
+   "type": "dark-elixir-drill",
+   "name": "暗黑重油钻井",
+   "tile": [
+    2,
+    7
+   ]
+  },
+  {
+   "type": "barracks",
+   "name": "训练营",
+   "tile": [
+    34,
+    42
+   ]
+  },
+  {
+   "type": "builder-hut",
+   "name": "建筑工人小屋",
+   "tile": [
+    33,
+    10
+   ]
+  },
+  {
+   "type": "multi-archer-tower",
+   "name": "多人箭塔",
+   "tile": [
+    32,
+    20
+   ]
+  },
+  {
+   "type": "elixir-collector",
+   "name": "圣水收集器",
+   "tile": [
+    37,
+    12
+   ]
+  },
+  {
+   "type": "bobs-hut",
+   "name": "小博木屋",
+   "tile": [
+    11,
+    1
+   ]
+  },
+  {
+   "type": "blacksmith",
+   "name": "铁匠铺",
+   "tile": [
+    41,
+    11
+   ]
+  },
+  {
+   "type": "laboratory",
+   "name": "实验室",
+   "tile": [
+    11,
+    41
+   ]
+  },
+  {
+   "type": "spell-tower",
+   "name": "法术塔",
+   "tile": [
+    14,
+    12
+   ]
+  },
+  {
+   "type": "pet-house",
+   "name": "战宠小屋",
+   "tile": [
+    40,
+    6
+   ]
+  },
+  {
+   "type": "bomb-tower",
+   "name": "炸弹塔",
+   "tile": [
+    38,
+    15
+   ]
+  },
+  {
+   "type": "helper-hut",
+   "name": "帮手小屋",
+   "tile": [
+    6,
+    40
+   ]
+  },
+  {
+   "type": "x-bow",
+   "name": "十字连弩",
+   "tile": [
+    35,
+    20
+   ]
+  },
+  {
+   "type": "builder-hut",
+   "name": "建筑工人小屋",
+   "tile": [
+    10,
+    33
+   ]
+  },
+  {
+   "type": "air-defense",
+   "name": "防空火箭",
+   "tile": [
+    28,
+    19
+   ]
+  },
+  {
+   "type": "mortar",
+   "name": "迫击炮",
+   "tile": [
+    29,
+    15
+   ]
+  },
+  {
+   "type": "gold-mine",
+   "name": "金矿",
+   "tile": [
+    37,
+    9
+   ]
+  },
+  {
+   "type": "mortar",
+   "name": "迫击炮",
+   "tile": [
+    15,
+    29
+   ]
+  },
+  {
+   "type": "cannon",
+   "name": "加农炮",
+   "tile": [
+    32,
+    37
+   ]
+  },
+  {
+   "type": "cannon",
+   "name": "加农炮",
+   "tile": [
+    37,
+    32
+   ]
+  },
+  {
+   "type": "hidden-tesla",
+   "name": "特斯拉电磁塔",
+   "tile": [
+    23,
+    25
+   ]
+  },
+  {
+   "type": "clan-castle",
+   "name": "部落城堡",
+   "tile": [
+    22,
+    22
+   ]
+  },
+  {
+   "type": "gold-mine",
+   "name": "金矿",
+   "tile": [
+    2,
+    22
+   ]
+  },
+  {
+   "type": "gold-mine",
+   "name": "金矿",
+   "tile": [
+    42,
+    30
+   ]
+  },
+  {
+   "type": "dark-elixir-drill",
+   "name": "暗黑重油钻井",
+   "tile": [
+    2,
+    12
+   ]
+  },
+  {
+   "type": "mortar",
+   "name": "迫击炮",
+   "tile": [
+    29,
+    9
+   ]
+  },
+  {
+   "type": "air-defense",
+   "name": "防空火箭",
+   "tile": [
+    9,
+    23
+   ]
+  },
+  {
+   "type": "air-defense",
+   "name": "防空火箭",
+   "tile": [
+    23,
+    8
+   ]
+  },
+  {
+   "type": "gold-mine",
+   "name": "金矿",
+   "tile": [
+    16,
+    1
+   ]
+  },
+  {
+   "type": "air-defense",
+   "name": "防空火箭",
+   "tile": [
+    19,
+    28
+   ]
+  },
+  {
+   "type": "mortar",
+   "name": "迫击炮",
+   "tile": [
+    9,
+    29
+   ]
+  },
+  {
+   "type": "workshop",
+   "name": "攻城机器工坊",
+   "tile": [
+    5,
+    35
+   ]
+  },
+  {
+   "type": "ricochet-cannon",
+   "name": "跳弹加农炮",
+   "tile": [
+    36,
+    25
+   ]
+  },
+  {
+   "type": "ricochet-cannon",
+   "name": "跳弹加农炮",
+   "tile": [
+    25,
+    36
+   ]
+  },
+  {
+   "type": "gold-mine",
+   "name": "金矿",
+   "tile": [
+    26,
+    1
+   ]
+  },
+  {
+   "type": "gold-mine",
+   "name": "金矿",
+   "tile": [
+    2,
+    32
+   ]
+  },
+  {
+   "type": "gold-mine",
+   "name": "金矿",
+   "tile": [
+    9,
+    37
+   ]
+  },
+  {
+   "type": "cannon",
+   "name": "加农炮",
+   "tile": [
+    6,
+    9
+   ]
+  }
+ ],
+ "saved_at": "2026-12-01T14:16:43.410Z"
+}
