@@ -8,7 +8,7 @@ if not getattr(sys, 'frozen', False):
     if _ROOT not in sys.path:
         sys.path.insert(0, _ROOT)
 
-APP_TITLE = "ClashLab 阵型标注（桌面版 v6.3 · annotator 子目录 + 25 张标注 + 高亮检查 + 分等级上限）"
+APP_TITLE = "ClashLab 阵型标注（桌面版 v6.4 · 42 基地模型 + 25 张标注 + 高亮检查 + 分等级上限）"
 def _default_export_dir():
     for drive in ("E:\\", "D:\\"):
         if os.path.isdir(drive):
@@ -222,7 +222,7 @@ class Api:
             return {"ok": False, "error": str(e)}
 
 def main():
-    html = resource_path("ClashLabAnnotator_Desktop_v63.html")
+    html = resource_path("ClashLabAnnotator_Desktop_v64.html")
     if not os.path.exists(html):
         html = resource_path("ClashLabAnnotator_HTML_v1.1.html")
     api = Api()
