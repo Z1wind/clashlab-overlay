@@ -7,7 +7,7 @@ Write-Output ('compile=' + $LASTEXITCODE)
 Get-Process ClashLabAnnotator* -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 2
 Remove-Item (Join-Path $root 'dist_exe\ClashLabAnnotator.exe') -Force -ErrorAction SilentlyContinue
-$html = Join-Path $root 'dist\ClashLabAnnotator_Desktop_v64.html'
+$html = Join-Path $root 'dist\ClashLabAnnotator_Desktop_v65.html'
 $argList = @(
  '--noconfirm','--onefile','--windowed','--name','ClashLabAnnotator',
  '--add-data',($html + ';.'),

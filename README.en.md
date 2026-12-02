@@ -46,6 +46,12 @@ English · 简体中文（部落冲突战术可视化） · 繁體中文（部�
 
 Calibration: annotate a recon screenshot with the companion annotator → "Export HUD calibration" → the overlay adopts it at startup. See [docs/CALIB_FLOW.md](docs/CALIB_FLOW.md).
 
+## Recognition model
+
+- 42 bases / 3,828 building instances (TH15 ×10, TH16 ×32), 40 classes
+- Type accuracy ~99%, exact cell placement **68.2%**, detection coverage **87.5%** (in-training-set)
+- Rebuild / retrain: [docs/RETRAIN.md](docs/RETRAIN.md)
+
 ## Companion: base annotator
 
 Labels buildings for the recognition model (gallery · 4-corner calibration · auto-labeling · export JSON).
