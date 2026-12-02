@@ -90,10 +90,10 @@ class Api:
             t0 = time.time()
             # 2026-11-30 调参：双相位扫描 + 降阈值（6 张 TH16 实测 P .809→.789 / R .603→.738 / F1 .691→.763）
             cfg = {
-                "standard": (0.60, 0.75, (0.0, 0.5)),
+                "standard": (0.55, 0.75, (0.0, 0.5)),
                 "recall": (0.50, 0.65, (0.0, 0.5)),
                 "precise": (0.85, 0.90, (0.0, 0.5)),
-            }.get(mode, (0.60, 0.75, (0.0, 0.5)))
+            }.get(mode, (0.55, 0.75, (0.0, 0.5)))
             out = get_annotator().detect(img, quad, gate_th=cfg[0], emb_th=cfg[1], phases=cfg[2], th=(int(th) if th else None))
             if existing:
                 ex = [(float(a), float(b)) for a, b in existing]

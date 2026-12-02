@@ -238,7 +238,13 @@ class HybridAnnotator:
 
     def _refine_peak_centers(self, img, cal, cands):
         import numpy as np
-        offs = [(ox, oy) for ox in (-1.0, -0.5, 0.0, 0.5, 1.0) for oy in (-1.0, -0.5, 0.0, 0.5, 1.0)]
+        step = float(os.environ.get("CLASHLAB_REFINE_STEP", "0.5"))
+        rr = float(os.environ.get("CLASHLAB_REFINE_RANGE", "1.0"))
+        gain_th = float(os.environ.get("CLASHLAB_REFINE_GAIN", "0.00"))
+        n = max(1, int(round(rr / step)))
+        vals = [round(-rr + i * step, 3) for i in range(2 * n + 1)]
+        offs = [(ox, oy) for ox in vals for oy in vals]
+        mid = offs.index((0.0, 0.0))
         pts = [(c["center"][0] + ox, c["center"][1] + oy) for c in cands for (ox, oy) in offs]
         crops = [_crop(img, cal, px - .5, py - .5, self.size) for (px, py) in pts]
         probs = np.zeros(len(crops), dtype=np.float32)
@@ -257,7 +263,7 @@ class HybridAnnotator:
         for k, c in enumerate(cands):
             row = block[k]
             bi = int(row.argmax())
-            if float(row[bi]) > float(row[12]) + 0.03:
+            if float(row[bi]) > float(row[mid]) + gain_th:
                 ox, oy = offs[bi]
                 c = dict(c)
                 c["center"] = [c["center"][0] + ox, c["center"][1] + oy]
